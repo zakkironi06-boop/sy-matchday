@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
 <title>SY Matchday</title>
-<!-- SY Matchday ver1.5（BIZ UDPゴシック・Lucideのアイコン・デザイン Stamford Blue・タスクを差しこむタイムライン・チップ式の編集・試合の読みこみを速く・ライオンのロゴの切り取りを直す・プレミアリーグを画面からESPNへ直接読む・English Premier League とライオンのロゴ） -->
+<!-- SY Matchday ver1.6（いつもすべて表示・BIZ UDPゴシック・Lucideのアイコン・デザイン Stamford Blue・タスクを差しこむタイムライン・チップ式の編集・試合の読みこみを速く・ライオンのロゴの切り取りを直す・プレミアリーグを画面からESPNへ直接読む・English Premier League とライオンのロゴ） -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
@@ -609,7 +609,6 @@ svg text{font-family:'BIZ UDPGothic',sans-serif}
     </div>
     <div class="sb-right">
       <div class="sb-row">
-        <div class="seg" id="seg"><button data-f="work" class="on">仕事</button><button data-f="all">すべて</button></div>
         <span class="sb-clock" id="clockTime"></span>
       </div>
       <div class="sb-row sm">
@@ -673,7 +672,7 @@ svg text{font-family:'BIZ UDPGothic',sans-serif}
     </div>
   </div>
 
-  <footer>SY Matchday ver1.5 ・ <span id="status"></span></footer>
+  <footer>SY Matchday ver1.6 ・ <span id="status"></span></footer>
 </div>
 
 <nav class="tabbar" id="tabbar"><!-- アイコン：Lucide v1.88.0（ISC） -->
@@ -730,6 +729,7 @@ svg text{font-family:'BIZ UDPGothic',sans-serif}
 <script>
 /* =========================================================
    SY Matchday ver1.5
+   ・ver1.6：「仕事／すべて」の切りかえをなくし、いつもすべてを表示
    ・ver1.5：フォントを BIZ UDPゴシックに統一。アイコンを Lucide に。背景の写真をGoogleドライブに保存し、全部の端末に出す
    ・ver1.4：デザイン「Stamford Blue」（白基調・チェルシーブルーは「いま」だけ・授業のないコマは出さない・終わった予定はたたむ・背景に写真）
    ・ver1.3：タイムラインに授業のあいだのタスクを差しこむ。編集はチップ式で、NotionとTickTickの項目に合わせる
@@ -909,7 +909,7 @@ $('loginForm').addEventListener('submit',e=>{
   SS().setItem(KEY,v); $('secIn').value=''; $('login').classList.remove('open'); load();
 });
 
-let filter='work', dayOff=0;
+let filter='all', dayOff=0;   // いつも「すべて」を表示（仕事／すべての切りかえはなし）
 
 // ---------- 1日分の流れをつくる（ver1.3：授業のあいだにタスクを差しこむ） ----------
 const LUNCH={key:'lun',label:'昼',start:'12:35',end:'13:55'};
@@ -1531,7 +1531,6 @@ $('addEvent').onclick=()=>editEvent(null);
 function fMove(k){ const days=[...new Set(footballList().map(g=>g.date))].sort(); const i=days.indexOf(fDay)+k; if(i>=0&&i<days.length){ fDay=days[i]; renderFootball(nowDate()); } }
 $('fPrev').onclick=()=>fMove(-1);
 $('fNext').onclick=()=>fMove(1);
-$('seg').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; filter=b.dataset.f; [...$('seg').children].forEach(x=>x.classList.toggle('on',x===b)); render(); };
 $('refreshBtn').onclick=async()=>{ $('refreshBtn').classList.add('spin'); try{ await load(); }finally{ $('refreshBtn').classList.remove('spin'); } };
 
 let toastTimer;
