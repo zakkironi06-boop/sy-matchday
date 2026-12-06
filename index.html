@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
 <title>SY Matchday</title>
-<!-- SY Matchday ver1.6（いつもすべて表示・BIZ UDPゴシック・Lucideのアイコン・デザイン Stamford Blue・タスクを差しこむタイムライン・チップ式の編集・試合の読みこみを速く・ライオンのロゴの切り取りを直す・プレミアリーグを画面からESPNへ直接読む・English Premier League とライオンのロゴ） -->
+<!-- SY Matchday ver1.8（時刻は日付の横・追加は受信トレイ・いつもすべて表示・BIZ UDPゴシック・Lucideのアイコン・デザイン Stamford Blue・タスクを差しこむタイムライン・チップ式の編集・試合の読みこみを速く・ライオンのロゴの切り取りを直す・プレミアリーグを画面からESPNへ直接読む・English Premier League とライオンのロゴ） -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
@@ -584,6 +584,13 @@ svg text{font-family:'BIZ UDPGothic',sans-serif}
 .sb-row .ib .lc{stroke-width:1.9}
 #refreshBtn.spin .lc{animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+.sb-time{font-size:16px;font-weight:600;color:var(--ink2);font-variant-numeric:tabular-nums;margin-left:2px;padding-left:12px;border-left:1px solid #d7dae0;line-height:1.1}
+.sb-fix{max-width:100%;white-space:nowrap}
+.sb-fix .ls2{display:none}
+.sb-fix .tx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.upmore{display:block;width:100%;margin-top:10px;padding:10px 0;border-radius:12px;background:#f1f2f4;font-size:13px;color:var(--ink2);font-weight:600}
+.upmore:hover{background:#e8eaee}
+@media (max-width:700px){ .sb-fix .ll{display:none} .sb-fix .ls2{display:inline} .sb-time{font-size:14px;padding-left:10px} .sb-fix{font-size:11.5px;padding:6px 10px} .sb-id{max-width:100%;min-width:0} }
 </style>
 </head>
 <body data-view="today">
@@ -604,13 +611,10 @@ svg text{font-family:'BIZ UDPGothic',sans-serif}
   <header class="sb-top">
     <div class="sb-id">
       <div class="sb-meta"><span class="g"></span><span id="seasonLabel"></span></div>
-      <div class="sb-date"><span id="dateBig"></span><span class="w" id="dateW"></span></div>
+      <div class="sb-date"><span id="dateBig"></span><span class="w" id="dateW"></span><span class="sb-time" id="clockTime"></span></div>
       <div class="sb-fix" id="fixPill" hidden></div>
     </div>
     <div class="sb-right">
-      <div class="sb-row">
-        <span class="sb-clock" id="clockTime"></span>
-      </div>
       <div class="sb-row sm">
         <nav class="sb-tabs" id="tabs">
           <button data-t="today" class="on">概要</button><button data-t="lesson">時間割</button><button data-t="task">タスク</button><button data-t="plan">予定</button>
@@ -644,11 +648,11 @@ svg text{font-family:'BIZ UDPGothic',sans-serif}
       <section class="card" data-v="today task">
         <div class="sb-h"><h3>Tasks</h3><span class="r" id="taskSub"></span></div>
         <form class="qadd" id="qadd">
-          <input id="qTitle" placeholder="タスクを追加" autocomplete="off">
+          <input id="qTitle" placeholder="タスクを追加（受信トレイ・今日）" autocomplete="off">
           <button class="pill k" type="submit">追加</button>
           <button class="pill g" type="button" id="qMore" title="くわしく入れる">詳しく</button>
           <input type="hidden" id="qList"><input type="hidden" id="qDue" value="0">
-          <div class="qchips"><span id="qDueChips"><button type="button" class="chip2 sm on" data-qd="0">今日</button><button type="button" class="chip2 sm" data-qd="1">明日</button><button type="button" class="chip2 sm" data-qd="">なし</button></span><span class="qsep"></span><span id="qListChips"></span></div>
+          <div class="qchips" hidden><span id="qDueChips"><button type="button" class="chip2 sm on" data-qd="0">今日</button><button type="button" class="chip2 sm" data-qd="1">明日</button><button type="button" class="chip2 sm" data-qd="">なし</button></span><span class="qsep"></span><span id="qListChips"></span></div>
         </form>
         <div class="sb-tasks" id="taskList"></div>
         <div class="note" id="taskNote"></div>
@@ -656,6 +660,10 @@ svg text{font-family:'BIZ UDPGothic',sans-serif}
     </div>
 
     <div class="colR">
+      <section class="card" data-v="today plan task">
+        <div class="sb-h"><h3>Countdown</h3></div>
+        <div class="sb-cd" id="countdowns"></div>
+      </section>
       <section class="card" data-v="today plan">
         <div class="sb-h"><h3>Premier League</h3><span class="r" id="fLive"></span></div>
         <div class="nav" style="padding-top:0"><button class="ar" id="fPrev" aria-label="前の試合日">‹</button><b id="fDate"></b><button class="ar" id="fNext" aria-label="次の試合日">›</button></div>
@@ -665,14 +673,11 @@ svg text{font-family:'BIZ UDPGothic',sans-serif}
         <div class="sb-h"><h3>Coming up</h3><button class="pill g sm" id="addEvent">＋ 予定</button></div>
         <div id="upcoming"></div>
       </section>
-      <section class="card" data-v="today plan task">
-        <div class="sb-h"><h3>Countdown</h3></div>
-        <div class="sb-cd" id="countdowns"></div>
-      </section>
+
     </div>
   </div>
 
-  <footer>SY Matchday ver1.6 ・ <span id="status"></span></footer>
+  <footer>SY Matchday ver1.8 ・ <span id="status"></span></footer>
 </div>
 
 <nav class="tabbar" id="tabbar"><!-- アイコン：Lucide v1.88.0（ISC） -->
@@ -729,6 +734,8 @@ svg text{font-family:'BIZ UDPGothic',sans-serif}
 <script>
 /* =========================================================
    SY Matchday ver1.5
+   ・ver1.8：時刻を日付の横に小さく。次のChelsea戦を1行に。Coming up は予定のある2日分（もっと見る）。Tasks は期限切れ・今日・明日だけ
+   ・ver1.7：タスクの追加欄はいつも受信トレイ・今日（選択肢を出さない）。Countdown を Premier League の上に
    ・ver1.6：「仕事／すべて」の切りかえをなくし、いつもすべてを表示
    ・ver1.5：フォントを BIZ UDPゴシックに統一。アイコンを Lucide に。背景の写真をGoogleドライブに保存し、全部の端末に出す
    ・ver1.4：デザイン「Stamford Blue」（白基調・チェルシーブルーは「いま」だけ・授業のないコマは出さない・終わった予定はたたむ・背景に写真）
@@ -972,8 +979,9 @@ function renderFixture(now){
   const g=footballList().filter(m=>m.home==='Chelsea'||m.away==='Chelsea').find(m=>m.state!=='post');
   const el=$('fixPill'); if(!g){ el.hidden=true; return; }
   const vs=g.home==='Chelsea'?(g.awayShort||g.away):(g.homeShort||g.home), home=g.home==='Chelsea';
-  if(g.state==='in') el.innerHTML=`Chelsea <b>試合中 ${esc(g.score||'')}</b> ${esc(g.detail||'')} ・ vs ${esc(vs)}`;
-  else { const k=daysUntil(g.date,now); el.innerHTML=`次のChelsea戦 <b>${mdS(g.date)} ${esc(g.time)}</b> ${home?'vs':'@'} ${esc(vs)} ・ ${k<=0?'今日':k===1?'明日':'あと'+k+'日'}`; }
+  const d=new Date(g.date+'T00:00:00'), sd=`${d.getMonth()+1}/${d.getDate()}(${W[d.getDay()]})`, tm=String(g.time||'').replace(/^0/,'');
+  if(g.state==='in') el.innerHTML=`<span class="tx">Chelsea <b>試合中 ${esc(g.score||'')}</b> ${esc(g.detail||'')} · ${home?'vs':'@'} ${esc(vs)}</span>`;
+  else { const k=daysUntil(g.date,now); el.innerHTML=`<span class="tx"><span class="ll">次のChelsea戦</span><span class="ls2">次戦</span> <b>${sd} ${esc(tm)}</b> ${home?'vs':'@'} ${esc(vs)} · ${k<=0?'今日':k===1?'明日':'あと'+k+'日'}</span>`; }
   el.hidden=false;
 }
 
@@ -1083,8 +1091,6 @@ function renderTasks(now,ts){
     ['期限切れ','late',ts.filter(t=>t.late)],
     ['今日','',ts.filter(t=>!t.done&&t.due===today)],
     ['明日','',ts.filter(t=>!t.done&&t.due===tomorrow)],
-    ['これから・期限なし','',ts.filter(t=>!t.done&&(!t.due||t.due>tomorrow))],
-    ['今日完了','',ts.filter(t=>t.done)]
   ];
   const nDone=ts.filter(t=>t.done).length, nToday=ts.filter(t=>!t.done&&(t.due===today||t.late)).length;
   $('taskSub').textContent=`今日 ${nDone} 完了 ・ 残り ${nToday}`;
@@ -1097,16 +1103,22 @@ function renderTasks(now,ts){
 }
 
 // ④ Coming up（明日から7日）
+let upAll=false;
 function renderUpcoming(now){
-  const D=DATA||{events:[]}; let h='';
+  const D=DATA||{events:[]}; let h='', shownDays=0, moreDays=0;
   for(let k=1;k<=7;k++){
     const ds=ymd(addDays(now,k));
     const es=D.events.filter(e=>e.date===ds&&(filter==='all'||e.work));
     const ls=((DATA&&DATA.lessons)||[]).filter(l=>l.date===ds).length;
     if(!es.length) continue;
+    if(!upAll&&shownDays>=2){ moreDays++; continue; }   // ふだんは、予定のある2日分だけ
+    shownDays++;
     h+=`<div class="dhd">${k===1?'明日 · ':''}${mdS(ds)}${ls?` ・ 授業${ls}コマ`:''}</div>`+es.map(e=>`<div class="erow ${e.editable?'can':''}" ${e.editable?`data-edit-event="${esc(e.id)}"`:''}><span class="t">${e.allDay?'終日':e.start}</span><span class="n">${esc(e.title)}</span><span class="c">${esc(e.cal)}</span></div>`).join('');
   }
+  if(moreDays) h+=`<button class="upmore" id="upMore">もっと見る（あと${moreDays}日）</button>`;
+  else if(upAll&&shownDays>2) h+=`<button class="upmore" id="upMore">たたむ</button>`;
   $('upcoming').innerHTML=h||'<div class="empty2" style="padding-left:0">これから7日の予定はありません。</div>';
+  const b=$('upMore'); if(b) b.onclick=()=>{ upAll=!upAll; renderUpcoming(nowDate()); };
 }
 
 // ⑤ プレミアリーグ（全試合・ESPNのデータ。試合日ごと）
@@ -1486,7 +1498,7 @@ function applyTicktick(){
 }
 function fillLists(){
   const cur=$('qList').value; const opts=Object.entries(LISTS);
-  const v=(cur&&LISTS[cur])?cur:(opts[0]||['inbox'])[0]; $('qList').value=v;
+  const v=LISTS.inbox?'inbox':(opts[0]||['inbox'])[0]; $('qList').value=v;   // 追加欄は、いつも受信トレイ
   $('qListChips').innerHTML=opts.map(([k,l])=>`<button type="button" class="chip2 sm ${k===v?'on':''}" data-ql="${esc(k)}"><i style="background:${l.color}"></i>${esc(l.name)}</button>`).join('');
 }
 $('qListChips').addEventListener('click',e=>{ const b=e.target.closest('[data-ql]'); if(!b) return; $('qList').value=b.dataset.ql; fillLists(); });
