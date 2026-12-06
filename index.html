@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
 <title>SY Matchday</title>
-<!-- SY Matchday ver1.1（ライオンのロゴの切り取りを直す・プレミアリーグを画面からESPNへ直接読む・English Premier League とライオンのロゴ） -->
+<!-- SY Matchday ver1.2（試合の読みこみを速く・ライオンのロゴの切り取りを直す・プレミアリーグを画面からESPNへ直接読む・English Premier League とライオンのロゴ） -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
@@ -465,7 +465,7 @@ body[data-view="plan"] [data-v]:not([data-v*="plan"]){display:none}
     </div>
   </div>
 
-  <footer>SY Matchday ver1.1 ・ <span id="status"></span></footer>
+  <footer>SY Matchday ver1.2 ・ <span id="status"></span></footer>
 </div>
 
 <nav class="tabbar" id="tabbar">
@@ -521,7 +521,8 @@ body[data-view="plan"] [data-v]:not([data-v*="plan"]){display:none}
 
 <script>
 /* =========================================================
-   SY Matchday ver1.1
+   SY Matchday ver1.2
+   ・ver1.2：試合は中継を待たずにすぐ読む。前に読んだ試合をすぐ出す。ふだんは3日分だけ・試合中は30秒ごと
    ・ver1.1：ライオンのロゴを、下が切れずに全体が見えるように
    ・ver1.0：試合は画面（ブラウザ）からESPNへ直接読む（Googleからは断られるため）。名前を English Premier League に、アイコンをライオンに
    ・ver0.9：プレミア20チームのロゴの一覧を画面に持たせ、カレンダーから読んだ試合にもロゴを出す
@@ -641,30 +642,40 @@ function espnMatch(e){
       score: st.state==='pre'?'':`${h.score||0}-${a.score||0}` };
   }catch(err){ return null; }
 }
-// days：読む日（今日からの日数）。null なら3日前〜10日後
-async function loadFootball(days){
-  const now=new Date(); days=days||Array.from({length:14},(_,i)=>i-3);
-  const keys=days.map(k=>{ const d=new Date(now.getTime()+k*864e5); return d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate()); });
-  const res=await Promise.all(keys.map(k=>fetch(ESPN_URL+k).then(r=>r.ok?r.json():null).catch(()=>null)));
-  if(res.every(r=>!r)) throw new Error('ESPNを読めませんでした');
-  const got=[]; res.forEach(r=>{ (r&&r.events||[]).forEach(ev=>{ const m=espnMatch(ev); if(m) got.push(m); }); });
-  // 一部の日だけ読んだときは、前のデータに上書きする
-  const map={}; (days.length<14&&DATA&&DATA.footballSource==='espn'?DATA.football:[]).forEach(m=>map[m.id]=m);
-  got.forEach(m=>map[m.id]=m);
-  const list=Object.values(map).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
-  if(!DATA) DATA={lessons:[],events:[],football:[]};
-  DATA.football=list; DATA.footballSource='espn';
-  return list;
+// ---------- 試合は中継と別に、ESPNから直接読む（ver1.2：待ち時間を短く） ----------
+// FB：ESPNから読んだ試合（端末に覚えておき、開いた瞬間に出す。公開されている試合の情報だけ）
+const FB_KEY='syMatchday.football';
+let FB=null, fbFullAt=0, fbBusy=false;
+try{ const c=JSON.parse(localStorage.getItem(FB_KEY)||'null'); if(c&&c.list){ FB=c.list; fbFullAt=c.fullAt||0; } }catch(e){}
+function footballList(){ return FB || ((DATA&&DATA.football)||[]); }
+// full=true：3日前〜10日後（14回）／false：昨日・今日・明日だけ（3回）
+async function loadFootball(full){
+  if(fbBusy) return; fbBusy=true;
+  try{
+    const now=new Date(), days=full?Array.from({length:14},(_,i)=>i-3):[-1,0,1];
+    const keys=days.map(k=>{ const d=new Date(now.getTime()+k*864e5); return d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate()); });
+    const res=await Promise.all(keys.map(k=>fetch(ESPN_URL+k).then(r=>r.ok?r.json():null).catch(()=>null)));
+    if(res.every(r=>!r)) throw new Error('ESPNを読めませんでした');
+    const map={}; if(!full&&FB) FB.forEach(m=>map[m.id]=m);
+    res.forEach(r=>{ (r&&r.events||[]).forEach(ev=>{ const m=espnMatch(ev); if(m) map[m.id]=m; }); });
+    const from=ymd(addDays(now,-3)), to=ymd(addDays(now,11));
+    FB=Object.values(map).filter(m=>m.date>=from&&m.date<=to).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+    if(full) fbFullAt=Date.now();
+    try{ localStorage.setItem(FB_KEY,JSON.stringify({list:FB,fullAt:fbFullAt})); }catch(e){}
+  } finally { fbBusy=false; }
+  renderFootball(nowDate());
 }
+// 全日程は30分に1回、それ以外は3日分だけ
+function refreshFootball(){ return loadFootball(!FB || Date.now()-fbFullAt>30*60*1000).catch(()=>renderFootball(nowDate())); }
 
 async function load(){
-  if(isDemo()){ if(!DATA) DATA=demoData(); MODE='demo'; STATUS='仮のデータで表示しています（保存はされません）'; try{ await loadFootball(); }catch(e){} render(); return; }
+  refreshFootball();   // 中継を待たずに、すぐ読みはじめる
+  if(isDemo()){ if(!DATA) DATA=demoData(); MODE='demo'; STATUS='仮のデータで表示しています（保存はされません）'; render(); return; }
   if(!SS().getItem(KEY)){ askSecret(); return; }
   MODE='live'; STATUS='読みこみ中…'; $('status').textContent=STATUS;
   try{
     const j=await api('data');
     DATA=j;
-    try{ await loadFootball(); }catch(e){ /* ESPNが読めないときは、中継のカレンダーの日程のまま */ }
     try{SS().setItem(CACHE,JSON.stringify(DATA))}catch(e){}
     applyTicktick();
     const u=new Date(j.updated); STATUS=`最終更新 ${u.getHours()}:${pad(u.getMinutes())}（Notion・Googleカレンダー）`;
@@ -874,7 +885,7 @@ function logoHtml(url,name){
   return url ? `<img class="logo" src="${esc(url)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=&quot;logo ini&quot;>${esc(ini)}</span>'">` : `<span class="logo ini">${esc(ini)}</span>`;
 }
 function renderFootball(now){
-  const all=((DATA&&DATA.football)||[]);
+  const all=footballList();
   const days=[...new Set(all.map(g=>g.date))].sort();
   const liveN=all.filter(g=>g.state==='in').length;
   $('fLive').innerHTML=liveN?`<span class="st live">LIVE ${liveN}</span>`:'';
@@ -901,13 +912,12 @@ function renderFootball(now){
     const fav=n=>FOLLOW.includes(n)?'fav':'';
     return `<div class="frow ${g.state==='in'?'is-live':''}"><span class="h ${fav(g.home)}" title="${esc(g.home)}">${esc(g.homeShort||g.home)}</span>${logoHtml(g.homeBadge,g.home)}${sc}${logoHtml(g.awayBadge,g.away)}<span class="a ${fav(g.away)}" title="${esc(g.away)}">${esc(g.awayShort||g.away)}</span></div>`;
   }).join('');
-  const src=DATA&&DATA.footballSource;
-  if(src==='calendar') $('football').innerHTML+='<div class="note">ESPNを読めなかったので、Googleカレンダー（5クラブ）の日程を出しています。</div>';
+  if(!FB && DATA && DATA.footballSource==='calendar') $('football').innerHTML+='<div class="note">ESPNを読めなかったので、Googleカレンダー（5クラブ）の日程を出しています。</div>';
   liveWatch(liveN>0);
 }
 // 試合中は、試合だけ1分ごとに読み直す
 function liveWatch(on){
-  if(on&&!liveTimer){ liveTimer=setInterval(async()=>{ try{ await loadFootball([-1,0,1]); saveCache(); renderFootball(nowDate()); }catch(e){} },60000); }
+  if(on&&!liveTimer){ liveTimer=setInterval(()=>{ loadFootball(false).catch(()=>{}); },30000); }   // 試合中は30秒ごと
   if(!on&&liveTimer){ clearInterval(liveTimer); liveTimer=null; }
 }
 
@@ -1112,7 +1122,7 @@ $('dPrev').onclick=()=>{ if(dayOff>-7){dayOff--;render()} };
 $('dNext').onclick=()=>{ if(dayOff<14){dayOff++;render()} };
 $('dLabel').onclick=()=>{ dayOff=0; render(); };
 $('addEvent').onclick=()=>editEvent(null);
-function fMove(k){ const days=[...new Set(((DATA&&DATA.football)||[]).map(g=>g.date))].sort(); const i=days.indexOf(fDay)+k; if(i>=0&&i<days.length){ fDay=days[i]; renderFootball(nowDate()); } }
+function fMove(k){ const days=[...new Set(footballList().map(g=>g.date))].sort(); const i=days.indexOf(fDay)+k; if(i>=0&&i<days.length){ fDay=days[i]; renderFootball(nowDate()); } }
 $('fPrev').onclick=()=>fMove(-1);
 $('fNext').onclick=()=>fMove(1);
 $('seg').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; filter=b.dataset.f; [...$('seg').children].forEach(x=>x.classList.toggle('on',x===b)); render(); };
