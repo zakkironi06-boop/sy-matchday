@@ -580,6 +580,10 @@ footer{color:var(--sub)}
 :root{--font:'BIZ UDPGothic','Hiragino Sans','Yu Gothic UI',sans-serif}
 html,body,button,input,select,textarea,.fsc .fft{font-family:var(--font)}
 svg text{font-family:'BIZ UDPGothic',sans-serif}
+.sb-row .ib{display:grid;place-items:center;color:var(--ink2)}
+.sb-row .ib .lc{stroke-width:1.9}
+#refreshBtn.spin .lc{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body data-view="today">
@@ -612,9 +616,9 @@ svg text{font-family:'BIZ UDPGothic',sans-serif}
         <nav class="sb-tabs" id="tabs">
           <button data-t="today" class="on">概要</button><button data-t="lesson">時間割</button><button data-t="task">タスク</button><button data-t="plan">予定</button>
         </nav>
-        <a class="ib" href="https://calendar.google.com/calendar/r/day" target="_blank" rel="noopener" title="Googleカレンダー" aria-label="Googleカレンダー">📅</a>
-        <button class="ib" id="refreshBtn" title="最新にする" aria-label="最新にする">↻</button>
-        <button class="ib" id="settingsBtn" title="設定" aria-label="設定">⚙</button>
+        <a class="ib" href="https://calendar.google.com/calendar/r/day" target="_blank" rel="noopener" title="Googleカレンダー" aria-label="Googleカレンダー"><svg class="lc" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /></svg></a>
+        <button class="ib" id="refreshBtn" title="最新にする" aria-label="最新にする"><svg class="lc" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></svg></button>
+        <button class="ib" id="settingsBtn" title="設定" aria-label="設定"><svg class="lc" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" /></svg></button>
       </div>
     </div>
     <span id="clockDate" hidden></span>
@@ -709,7 +713,7 @@ svg text{font-family:'BIZ UDPGothic',sans-serif}
 <div class="sheet" id="sheet">
   <div class="box">
     <div class="bh">設定</div>
-    <p>背景の写真は、この端末の中だけに保存します（外には送りません）。端末ごとに1回選んでください。写真がないときは、スタジアムの線画が入ります。</p>
+    <p>背景の写真は、あなたのGoogleドライブに1枚だけ保存し、合言葉を入れた全部の端末に出します（公開の場所には置きません）。写真がないときは、スタジアムの線画が入ります。</p>
     <label>背景の写真 <button class="pill g" type="button" onclick="document.getElementById('fHero').click()">選ぶ</button></label>
     <input type="file" id="fHero" accept="image/*">
     <input type="file" id="fCrest" accept="image/*" hidden>
@@ -726,7 +730,7 @@ svg text{font-family:'BIZ UDPGothic',sans-serif}
 <script>
 /* =========================================================
    SY Matchday ver1.5
-   ・ver1.5：フォントを BIZ UDPゴシックに統一。画面下のアイコンを Lucide に
+   ・ver1.5：フォントを BIZ UDPゴシックに統一。アイコンを Lucide に。背景の写真をGoogleドライブに保存し、全部の端末に出す
    ・ver1.4：デザイン「Stamford Blue」（白基調・チェルシーブルーは「いま」だけ・授業のないコマは出さない・終わった予定はたたむ・背景に写真）
    ・ver1.3：タイムラインに授業のあいだのタスクを差しこむ。編集はチップ式で、NotionとTickTickの項目に合わせる
    ・ver1.2：試合は中継を待たずにすぐ読む。前に読んだ試合をすぐ出す。ふだんは3日分だけ・試合中は30秒ごと
@@ -886,6 +890,7 @@ async function load(){
     DATA=j;
     try{SS().setItem(CACHE,JSON.stringify(DATA))}catch(e){}
     applyTicktick();
+    syncHero();
     const u=new Date(j.updated); STATUS=`最終更新 ${u.getHours()}:${pad(u.getMinutes())}（Notion・Googleカレンダー）`;
   }catch(e){
     if(/合言葉/.test(e.message)){ SS().removeItem(KEY); askSecret('合言葉がちがいます。もう一度入れてください。'); return; }
@@ -1527,7 +1532,7 @@ function fMove(k){ const days=[...new Set(footballList().map(g=>g.date))].sort()
 $('fPrev').onclick=()=>fMove(-1);
 $('fNext').onclick=()=>fMove(1);
 $('seg').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; filter=b.dataset.f; [...$('seg').children].forEach(x=>x.classList.toggle('on',x===b)); render(); };
-$('refreshBtn').onclick=()=>load();
+$('refreshBtn').onclick=async()=>{ $('refreshBtn').classList.add('spin'); try{ await load(); }finally{ $('refreshBtn').classList.remove('spin'); } };
 
 let toastTimer;
 function toast(msg,tag){ $('toastTag').textContent=tag||'OK'; $('toastTag').className=tag==='エラー'?'err':''; $('toastTx').textContent=msg; $('toast').classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2400); }
@@ -1536,8 +1541,28 @@ function toast(msg,tag){ $('toastTag').textContent=tag||'OK'; $('toastTag').clas
 const DEFAULT_CREST=`<svg viewBox="0 0 100 116" width="50" height="58" xmlns="http://www.w3.org/2000/svg"><path d="M50 3 L94 16 V56 C94 84 74 104 50 113 C26 104 6 84 6 56 V16 Z" fill="#0b2b9c"/><rect x="30" y="82" width="40" height="5" fill="#00985f"/><text x="50" y="70" text-anchor="middle" font-family="Inter,sans-serif" font-size="36" font-weight="800" fill="#fff">SY</text></svg>`;
 function applyImages(){ const h=localStorage.getItem('syMatchday.hero'); document.body.classList.toggle('has-photo',!!h); if(h) document.body.style.setProperty('--hero',`url(${h})`); else document.body.style.removeProperty('--hero'); }
 function loadImage(file,key,max){ const r=new FileReader(); r.onload=()=>{const img=new Image(); img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)); const cv=document.createElement('canvas'); cv.width=img.width*k; cv.height=img.height*k; cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height); try{localStorage.setItem(key,cv.toDataURL(key.endsWith('crest')?'image/png':'image/jpeg',.85))}catch(err){alert('写真が大きすぎて保存できませんでした。もう少し小さい写真を選んでください。')} applyImages();}; img.src=r.result}; r.readAsDataURL(file); }
-$('fHero').onchange=e=>e.target.files[0]&&loadImage(e.target.files[0],'syMatchday.hero',1600);
-$('resetImg').onclick=()=>{localStorage.removeItem('syMatchday.hero');localStorage.removeItem('syMatchday.crest');applyImages()};
+// 背景の写真：小さくしてから、ドライブに保存（全部の端末に出る）
+const HERO='syMatchday.hero', HERO_VER='syMatchday.heroVer';
+function shrink(file,max,q){ return new Promise((ok,ng)=>{ const r=new FileReader(); r.onload=()=>{ const img=new Image(); img.onload=()=>{ const k=Math.min(1,max/Math.max(img.width,img.height)); const cv=document.createElement('canvas'); cv.width=Math.round(img.width*k); cv.height=Math.round(img.height*k); cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height); ok(cv.toDataURL('image/jpeg',q)); }; img.onerror=()=>ng(new Error('写真を開けませんでした')); img.src=r.result; }; r.readAsDataURL(file); }); }
+function keepHero(data,ver){ try{ if(data) localStorage.setItem(HERO,data); else localStorage.removeItem(HERO); if(ver) localStorage.setItem(HERO_VER,ver); else localStorage.removeItem(HERO_VER); }catch(e){ toast('写真が大きすぎて、この端末に覚えられませんでした','エラー'); } applyImages(); }
+$('fHero').onchange=async e=>{
+  const f=e.target.files[0]; e.target.value=''; if(!f) return;
+  let data;
+  try{ data=await shrink(f,1600,.82); }catch(err){ toast(err.message,'エラー'); return; }
+  keepHero(data, localStorage.getItem(HERO_VER)||'');          // まず、この端末にはすぐ出す
+  if(MODE!=='live'){ toast('この端末に写真を入れました（仮のデータのときは、ドライブには送りません）','写真'); return; }
+  try{ toast('写真をドライブに保存しています…','写真'); const j=await api('heroSave',{data}); keepHero(data,j.ver); toast('写真を保存しました。ほかの端末にも出ます','写真'); }
+  catch(err){ toast('この端末には入れましたが、ドライブに保存できませんでした：'+err.message,'エラー'); }
+};
+// 写真が変わっていたら、ドライブから読みこむ（ほかの端末で選んだとき）
+async function syncHero(){
+  if(MODE!=='live'||!DATA||DATA.heroVer===undefined) return;   // 中継が写真に対応していないときは、何もしない
+  const ver=DATA.heroVer||'', mine=localStorage.getItem(HERO_VER)||'';
+  if(ver===mine) return;
+  if(!ver){ if(mine) keepHero('',''); return; }
+  try{ const j=await api('hero'); if(j.data) keepHero(j.data,j.ver); }catch(e){}
+}
+$('resetImg').onclick=async()=>{ if(!confirm('背景の写真を外しますか？（全部の端末から外れます）')) return; try{ if(MODE==='live') await api('heroDelete'); keepHero('',''); toast('写真を外しました','写真'); }catch(e){ toast('外せませんでした：'+e.message,'エラー'); } };
 $('forgetBtn').onclick=()=>{ if(confirm('この端末から合言葉を消しますか？（もう一度入れれば使えます）')){SS().removeItem(KEY);SS().removeItem(CACHE);location.reload();} };
 $('settingsBtn').onclick=()=>$('sheet').classList.add('open');
 $('noRem').checked=localStorage.getItem(NOREM)==='1';
