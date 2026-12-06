@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
 <title>SY Matchday</title>
-<!-- SY Matchday ver0.8（FotMobのチームページの並び・プレミアリーグの試合とロゴ） -->
+<!-- SY Matchday ver0.9（プレミア20チームのロゴを画面にも持たせる） -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
@@ -463,7 +463,7 @@ body[data-view="plan"] [data-v]:not([data-v*="plan"]){display:none}
     </div>
   </div>
 
-  <footer>SY Matchday ver0.8 ・ <span id="status"></span></footer>
+  <footer>SY Matchday ver0.9 ・ <span id="status"></span></footer>
 </div>
 
 <nav class="tabbar" id="tabbar">
@@ -519,7 +519,8 @@ body[data-view="plan"] [data-v]:not([data-v*="plan"]){display:none}
 
 <script>
 /* =========================================================
-   SY Matchday ver0.8
+   SY Matchday ver0.9
+   ・ver0.9：プレミア20チームのロゴの一覧を画面に持たせ、カレンダーから読んだ試合にもロゴを出す
    ・ver0.8：FotMobのチームページの並び。右上のスコアをやめ、プレミアリーグ全試合（ロゴ・結果・ライブスコア）を右の列に
    ・ver0.7：ホーム画面のアイコン、検索にのせない設定、「この端末では合言葉を覚えない」
    ・授業（Notion）・予定（Googleカレンダー）・タスク（TickTick）を「SY Matchday 中継」から読み、画面から書きこむ
@@ -820,7 +821,19 @@ function renderUpcoming(now){
 // ⑤ プレミアリーグ（全試合・ESPNのデータ。試合日ごと）
 let fDay=null, liveTimer=null;
 const FOLLOW=['Chelsea','Arsenal','Liverpool','Manchester United','Brighton & Hove Albion'];
+// プレミア20チームのロゴ（ESPNのチーム一覧から）。データにロゴがないときも、名前から探して出す
+const LOGO_IDS={349:['AFC Bournemouth','Bournemouth'],359:['Arsenal'],362:['Aston Villa','Villa'],337:['Brentford'],
+  331:['Brighton & Hove Albion','Brighton and Hove Albion','Brighton'],363:['Chelsea'],388:['Coventry City','Coventry'],
+  384:['Crystal Palace','C Palace','Palace'],368:['Everton'],370:['Fulham'],306:['Hull City','Hull'],373:['Ipswich Town','Ipswich'],
+  357:['Leeds United','Leeds'],364:['Liverpool'],382:['Manchester City','Man City'],360:['Manchester United','Man United','Man Utd'],
+  361:['Newcastle United','Newcastle'],393:['Nottingham Forest','Nottm Forest',"Nott'm Forest",'Forest'],366:['Sunderland'],
+  367:['Tottenham Hotspur','Tottenham','Spurs'],371:['West Ham United','West Ham'],380:['Wolverhampton Wanderers','Wolves'],
+  375:['Leicester City','Leicester'],376:['Southampton'],379:['Burnley']};
+const LOGO_BY_NAME={};
+Object.entries(LOGO_IDS).forEach(([id,names])=>names.forEach(n=>{ LOGO_BY_NAME[n.toLowerCase().replace(/[^a-z0-9]/g,'')]=`https://a.espncdn.com/i/teamlogos/soccer/500/${id}.png`; }));
+function teamLogo(url,name){ return url || LOGO_BY_NAME[(name||'').toLowerCase().replace(/[^a-z0-9]/g,'')] || ''; }
 function logoHtml(url,name){
+  url=teamLogo(url,name);
   const ini=(name||'?').split(/\s+/).map(w=>w[0]).join('').slice(0,3).toUpperCase();
   return url ? `<img class="logo" src="${esc(url)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=&quot;logo ini&quot;>${esc(ini)}</span>'">` : `<span class="logo ini">${esc(ini)}</span>`;
 }
@@ -852,11 +865,13 @@ function renderFootball(now){
     const fav=n=>FOLLOW.includes(n)?'fav':'';
     return `<div class="frow ${g.state==='in'?'is-live':''}"><span class="h ${fav(g.home)}" title="${esc(g.home)}">${esc(g.homeShort||g.home)}</span>${logoHtml(g.homeBadge,g.home)}${sc}${logoHtml(g.awayBadge,g.away)}<span class="a ${fav(g.away)}" title="${esc(g.away)}">${esc(g.awayShort||g.away)}</span></div>`;
   }).join('');
+  const src=DATA&&DATA.footballSource;
+  if(src==='calendar') $('football').innerHTML+='<div class="note">ESPNを読めなかったので、Googleカレンダー（5クラブ）の日程を出しています。</div>';
   liveWatch(liveN>0);
 }
 // 試合中は、試合だけ1分ごとに読み直す
 function liveWatch(on){
-  if(on&&!liveTimer&&MODE==='live'){ liveTimer=setInterval(async()=>{ try{ const j=await api('football'); DATA.football=j.football; saveCache(); renderFootball(nowDate()); }catch(e){} },60000); }
+  if(on&&!liveTimer&&MODE==='live'){ liveTimer=setInterval(async()=>{ try{ const j=await api('football'); DATA.football=j.football; DATA.footballSource=j.footballSource; saveCache(); renderFootball(nowDate()); }catch(e){} },60000); }
   if(!on&&liveTimer){ clearInterval(liveTimer); liveTimer=null; }
 }
 
