@@ -12,10 +12,10 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
 <title>SY Matchday</title>
-<!-- SY Matchday ver1.3（タスクを差しこむタイムライン・チップ式の編集・試合の読みこみを速く・ライオンのロゴの切り取りを直す・プレミアリーグを画面からESPNへ直接読む・English Premier League とライオンのロゴ） -->
+<!-- SY Matchday ver1.5（BIZ UDPゴシック・Lucideのアイコン・デザイン Stamford Blue・タスクを差しこむタイムライン・チップ式の編集・試合の読みこみを速く・ライオンのロゴの切り取りを直す・プレミアリーグを画面からESPNへ直接読む・English Premier League とライオンのロゴ） -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --page:#f4f4f5; --card:#fff; --line:#ececee; --soft:#f6f6f7; --hover:#fafafa;
@@ -256,7 +256,8 @@ body[data-view="plan"] [data-v]:not([data-v*="plan"]){display:none}
   .ed .eh{padding-top:18px}
   .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
   .tabbar button{flex:1;display:grid;justify-items:center;gap:3px;padding:6px 0;font-size:11px;color:var(--sub)}
-  .tabbar button .i{font-size:19px;line-height:1;filter:grayscale(1);opacity:.6}
+  .tabbar button .lc{width:22px;height:22px;stroke-width:1.8}
+  .tabbar button.on .lc{stroke-width:2.2}
   .tabbar button.on{color:var(--text);font-weight:600}
   .tabbar button.on .i{filter:none;opacity:1}
   .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
@@ -400,72 +401,245 @@ body[data-view="plan"] [data-v]:not([data-v*="plan"]){display:none}
   .nx,.frow,.fdate{padding-left:14px;padding-right:14px}
   .nowmemo{margin:10px 14px 0}.nowacts{padding:10px 14px 14px}.nowtask{margin:4px 14px 0}
 }
+/* =========================================================
+   ver1.4：デザイン「Stamford Blue」
+   白が基調。チェルシーブルーは「いま」のカードだけ大きく使う。黒とグレーで整える
+   ========================================================= */
+:root{ --blue:#034694; --blue-d:#022b5c; --blue-l:#eef3fa; --blue-m:#c9d8ee; --ink:#111318; --ink2:#3a3f4a; --page:#f6f7f9; --line:#ebedf0; --sub:#8a8f99; }
+html,body{background:var(--page);color:var(--ink)}
+body{position:relative;overflow-x:hidden}
+.site,.card.head{display:none}
+.wrap{position:relative;max-width:1180px;padding:28px 28px 60px}
+.wrap>*{position:relative;z-index:1}
+/* 背景 */
+.sb-bg{position:absolute;left:0;right:0;top:0;height:560px;z-index:0;pointer-events:none;display:none;
+  background:linear-gradient(180deg,rgba(246,247,249,.74) 0%,rgba(246,247,249,.80) 40%,rgba(246,247,249,.95) 78%,#f6f7f9 100%),linear-gradient(180deg,rgba(3,70,148,.10),rgba(3,70,148,0) 80%),var(--hero) center 28%/cover}
+body.has-photo .sb-bg{display:block;-webkit-mask-image:linear-gradient(#000 65%,transparent);mask-image:linear-gradient(#000 65%,transparent)}
+.sb-line{position:absolute;left:0;top:0;width:100%;height:300px;opacity:.09;z-index:0;pointer-events:none}
+body.has-photo .sb-line{display:none}
+/* 上：日付が主役 */
+.sb-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:70px 2px 22px}
+.sb-meta{font-size:12px;letter-spacing:.14em;color:var(--blue);font-weight:700;text-transform:uppercase;margin-bottom:8px}
+.sb-meta .g{display:inline-block;width:6px;height:6px;border-radius:50%;background:#d4a843;margin-right:8px;vertical-align:1px}
+.sb-date{display:flex;align-items:baseline;gap:14px}
+.sb-date #dateBig{font-size:46px;font-weight:700;letter-spacing:-.03em;line-height:1;text-shadow:0 0 18px rgba(255,255,255,.9)}
+.sb-date .w{font-size:16px;color:var(--ink2);font-weight:500}
+.sb-fix{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:6px 12px;border-radius:99px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.06);font-size:12px;color:var(--ink2)}
+.sb-fix::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.sb-fix b{color:var(--blue)}
+.sb-right{display:grid;gap:10px;justify-items:end}
+.sb-row{display:flex;align-items:center;gap:10px}
+.sb-clock{font-size:30px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em;text-shadow:0 0 18px rgba(255,255,255,.9)}
+.sb-tabs{display:flex;gap:2px;background:rgba(255,255,255,.75);border-radius:99px;padding:3px}
+.sb-tabs button{padding:6px 12px;border-radius:99px;font-size:12px;color:var(--sub)}
+.sb-tabs button.on{background:var(--ink);color:#fff;font-weight:600}
+.seg{background:rgba(236,238,242,.9);margin:0}
+.ib{background:rgba(255,255,255,.75)}
+/* カード */
+.grid{grid-template-columns:minmax(0,1fr) 360px;gap:22px}
+.colL,.colR{gap:22px}
+.card{border-radius:20px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.sb-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:20px 24px 8px}
+.sb-h h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--sub);font-weight:600}
+.sb-h .r{font-size:12px;color:var(--sub)}
+/* いま（チェルシーブルー） */
+.sb-now{background:var(--blue);color:#fff;border-radius:22px;padding:24px 26px 20px;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(3,70,148,.18)}
+.sb-now .wm{position:absolute;right:-40px;bottom:-60px;width:270px;height:270px;object-fit:contain;mix-blend-mode:screen;opacity:.22;filter:grayscale(1) contrast(1.4);pointer-events:none}
+.sb-now>*:not(.wm){position:relative}
+.nw-lab{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.14em;font-weight:700;opacity:.9;text-transform:uppercase}
+.nw-lab .dot{width:7px;height:7px;border-radius:50%;background:#fff}
+.nw-lab .dot.on{animation:nwb 1.6s infinite}
+@keyframes nwb{50%{opacity:.3}}
+.nw-row{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-top:14px}
+.nw-ti{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.25;min-width:0}
+.nw-ti small{display:block;font-size:15px;font-weight:400;opacity:.85;margin-top:6px;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nw-min{text-align:right;font-variant-numeric:tabular-nums;flex:none}
+.nw-min b{font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.nw-min span{display:block;font-size:12px;opacity:.78;margin-top:4px}
+.nw-bar{height:3px;background:rgba(255,255,255,.2);border-radius:3px;margin-top:18px}
+.nw-bar i{display:block;height:100%;background:#fff;border-radius:3px}
+.nw-memo{margin-top:14px;font-size:13px;line-height:1.6;opacity:.92;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.nw-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.nw-acts a,.nw-acts button{font-size:12px;font-weight:600;padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.14);color:#fff}
+.nw-acts .w{background:#fff;color:var(--blue)}
+.nw-task{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:16px;font-weight:600}
+.nw-task .chk{border-color:rgba(255,255,255,.7);background:transparent}
+.nw-task .chk.on{background:#fff;border-color:#fff}
+.nw-next{display:flex;align-items:center;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.18);font-size:13px;flex-wrap:wrap}
+.nw-next .k{font-size:11px;letter-spacing:.12em;opacity:.7;font-weight:700}
+.nw-next b{font-variant-numeric:tabular-nums}
+.nw-next .r{margin-left:auto;opacity:.75}
+.nw-next [data-edit-task],.nw-next [data-edit-lesson]{cursor:pointer}
+.nw-hint{margin-top:12px;font-size:13px;background:rgba(255,255,255,.12);border-radius:12px;padding:9px 12px;display:flex;align-items:center;gap:10px}
+.nw-hint button{margin-left:auto;font-size:12px;font-weight:600;padding:5px 12px;border-radius:99px;background:#fff;color:var(--blue)}
+/* Today：線と点 */
+.allday{padding:0 24px 10px}
+.allday button{background:#f1f2f4;font-size:12px}
+.allday i{display:none}
+.allday .addt{background:#fff;border:1px dashed #cfd2d8;color:var(--sub)}
+.sb-tl{padding:4px 24px 18px}
+.it{display:grid;grid-template-columns:54px 22px minmax(0,1fr) auto;gap:0 12px;align-items:start;padding:11px 0}
+.it .t{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;padding-top:1px}
+.it .t small{display:block;font-size:11px;color:var(--sub);font-weight:400}
+.it .rail{position:relative;align-self:stretch;display:flex;justify-content:center}
+.it .rail::before{content:"";position:absolute;top:0;bottom:-22px;width:2px;background:var(--line)}
+.it:last-child .rail::before{display:none}
+.it .rail i{position:relative;margin-top:5px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--ink2)}
+.it.lesson .rail i{border-color:var(--blue);background:var(--blue)}
+.it.task .rail i,.it.gap .rail i{width:8px;height:8px;margin-top:6px;border:2px solid #b4b8c0}
+.it.live .rail i{box-shadow:0 0 0 5px var(--blue-m)}
+.it.ft{opacity:.45}
+.it .a{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.it .a .cl{font-variant-numeric:tabular-nums;color:var(--blue)}
+.it .a .pd{font-size:12px;color:var(--sub);font-weight:500}
+.it .b{font-size:13px;color:var(--sub);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .ac{display:flex;gap:4px}
+.it .ac button{font-size:12px;color:var(--sub);padding:4px 9px;border-radius:8px}
+.it .ac button:hover{background:#f1f2f4;color:var(--ink)}
+.it .ac button.k{background:var(--ink);color:#fff}
+.it .lv{font-size:11px;font-weight:700;color:#fff;background:var(--blue);border-radius:6px;padding:1px 6px;font-variant-numeric:tabular-nums}
+.tg2{font-size:11px;font-weight:600;color:var(--blue);background:var(--blue-l);border-radius:6px;padding:2px 7px}
+.tg2.k{color:var(--ink2);background:#f0f1f3}
+.tk{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;min-width:0}
+.tk+.tk{margin-top:8px}
+.tk .tt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.tk .tt:hover{text-decoration:underline}
+.tk.done .tt{text-decoration:line-through;color:var(--sub)}
+.hi{width:6px;height:6px;border-radius:50%;background:var(--blue);flex:none}
+.lt2{font-size:11px;color:#d33b3b;font-weight:600;white-space:nowrap}
+.it.gap .a{font-size:12px;color:var(--sub);font-weight:500;margin-bottom:6px}
+.chk{width:19px;height:19px;border:1.5px solid #c4c8d0}
+.chk.on{background:var(--blue);border-color:var(--blue)}
+.nowline{display:grid;grid-template-columns:54px 22px 1fr;gap:0 12px;align-items:center;margin:2px 0;height:auto;border:0;position:static}
+.nowline span{position:static;background:none;color:var(--blue);font-size:11px;font-weight:700;padding:0;font-variant-numeric:tabular-nums}
+.nowline em{height:2px;background:var(--blue);grid-column:2/4;border-radius:2px}
+.fold{font-size:12px;color:var(--sub);padding:2px 0 8px 66px;cursor:pointer}
+.fold:hover{color:var(--ink)}
+.empty2{font-size:13px;color:var(--sub);padding:10px 0 4px 66px}
+.tl-add{display:flex;gap:6px}
+.daynav .ar,.nav .ar{background:#f1f2f4}
+.daynav b{min-width:0;font-size:13px}
+/* Tasks：色を使わない */
+.qadd{padding:0 24px 8px}
+.qadd input{border-radius:12px}
+.qadd .chip2.sm i{display:none}
+.sb-tasks{padding:0 24px 12px}
+.tgp{font-size:11px;letter-spacing:.12em;color:var(--sub);font-weight:700;margin:14px 0 2px}
+.tgp.late{color:#d33b3b}
+.trw{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.trw:last-child{border-bottom:0}
+.trw .tt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.trw .tt:hover{text-decoration:underline}
+.trw small{font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+.trw small.late{color:#d33b3b;font-weight:600}
+.trw.done .tt{text-decoration:line-through;color:var(--sub)}
+.note{padding:6px 24px 16px;border-top:0}
+/* 右の列 */
+.fsc.w{background:var(--blue)}.fsc.l{background:#5b6270}.fsc.d{background:#a9adb5}
+.fsc.live{color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue)}.fsc.live .fft{color:var(--blue)!important}
+.frow.is-live{background:var(--blue-l)}
+.frow .fav{font-weight:700}
+#upcoming{padding:0 24px 14px}
+.dhd{background:none;padding:10px 0 2px;font-size:11px;letter-spacing:.1em;color:var(--sub);font-weight:700}
+.erow{padding:9px 0;grid-template-columns:46px minmax(0,1fr) auto;border-top:0;border-bottom:1px solid var(--line)}
+.erow i{display:none}
+.sb-cd{display:grid;grid-template-columns:repeat(3,1fr);padding:6px 20px 20px}
+.sb-cd div{text-align:center;border-left:1px solid var(--line)}
+.sb-cd div:first-child{border-left:0}
+.sb-cd b{display:block;font-size:30px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sb-cd b.n{color:var(--blue)}
+.sb-cd span{font-size:11px;color:var(--sub)}
+.chip2.on{background:var(--blue);border-color:var(--blue)}
+.pill.gr{background:var(--blue)}
+.st.live{background:var(--blue)}
+footer{color:var(--sub)}
+.credit{font-size:10px;color:var(--sub)}
+@media (max-width:1080px){ .grid{grid-template-columns:minmax(0,1fr)} .colR{grid-template-columns:1fr 1fr;align-items:start} }
+@media (max-width:700px){
+  .wrap{padding:12px 12px calc(92px + env(safe-area-inset-bottom))}
+  .sb-top{flex-direction:column;align-items:flex-start;gap:12px;padding:40px 2px 14px}
+  .sb-date #dateBig{font-size:34px}
+  .sb-right{justify-items:start;width:100%}
+  .sb-row.sm{display:none}
+  .sb-clock{font-size:22px}
+  .grid,.colR{grid-template-columns:minmax(0,1fr);gap:12px}.colL{gap:12px}
+  .sb-now{padding:20px 18px 16px;border-radius:18px}
+  .nw-ti{font-size:23px}.nw-min b{font-size:34px}
+  .sb-h{padding:16px 16px 6px}.sb-tl,.sb-tasks,#upcoming{padding-left:16px;padding-right:16px}
+  .qadd{padding:0 16px 8px}.allday{padding:0 16px 10px}
+  .it{grid-template-columns:46px 18px minmax(0,1fr);gap:0 8px}
+  .it .ac{grid-column:3;justify-content:flex-start;margin-top:4px}
+  .fold,.empty2{padding-left:54px}
+  .nowline{grid-template-columns:46px 18px 1fr;gap:0 8px}
+  .sb-bg{height:420px}
+}
+
+
+
+/* フォント：BIZ UDPゴシックで統一（読みやすさを重視したユニバーサルデザインのフォント） */
+:root{--font:'BIZ UDPGothic','Hiragino Sans','Yu Gothic UI',sans-serif}
+html,body,button,input,select,textarea,.fsc .fft{font-family:var(--font)}
+svg text{font-family:'BIZ UDPGothic',sans-serif}
 </style>
 </head>
 <body data-view="today">
 
-<header class="site">
-  <div class="site-in">
-    <div class="brand">SY<b>MATCHDAY</b></div>
-    <div class="clock"><span id="clockDate"></span><strong id="clockTime"></strong></div>
-    <button class="ib" id="settingsBtn" title="設定" aria-label="設定">⚙</button>
-  </div>
-</header>
+<!-- 背景：選手の写真（⚙で選ぶ。端末の中だけ）。写真がないときは、スタジアムの線画 -->
+<div class="sb-bg" id="sbBg" aria-hidden="true"></div>
+<svg class="sb-line" id="sbLine" aria-hidden="true" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMin slice">
+  <g fill="none" stroke="#034694" stroke-width="1.4" stroke-linecap="round">
+    <path d="M40 120 Q600 20 1160 120"/><path d="M40 132 Q600 36 1160 132"/>
+    <path d="M110 116 L120 129 M170 104 L178 119 M230 93 L236 109 M290 84 L294 101 M350 76 L353 94 M410 70 L412 88 M470 66 L471 84 M530 63 L530 81 M600 61 L600 79 M670 63 L670 81 M730 66 L729 84 M790 70 L788 88 M850 76 L847 94 M910 84 L906 101 M970 93 L964 109 M1030 104 L1022 119 M1090 116 L1080 129"/>
+    <path d="M40 132 L40 230 L1160 230 L1160 132"/><path d="M60 160 L1140 160 M60 182 L1140 182 M60 204 L1140 204"/>
+    <path d="M20 230 L20 40 M1180 230 L1180 40"/><rect x="6" y="20" width="28" height="22" rx="2"/><rect x="1166" y="20" width="28" height="22" rx="2"/>
+  </g>
+  <text x="600" y="215" text-anchor="middle" font-family="Inter" font-size="34" font-weight="800" letter-spacing="18" fill="#034694">CHELSEA</text>
+</svg>
 
 <div class="wrap">
-  <!-- チームのヘッダー（FotMobのチームページの形） -->
-  <section class="card head">
-    <div class="hd">
-      <div class="crest" id="crest"></div>
-      <div class="ttl"><h1>SY Matchday</h1><p id="seasonLabel"></p></div>
-      <div class="hbtn">
-        <a class="pill g" href="https://calendar.google.com/calendar/r/day" target="_blank" rel="noopener">Googleカレンダー ↗</a>
-        <button class="pill k" id="refreshBtn">最新にする</button>
+  <header class="sb-top">
+    <div class="sb-id">
+      <div class="sb-meta"><span class="g"></span><span id="seasonLabel"></span></div>
+      <div class="sb-date"><span id="dateBig"></span><span class="w" id="dateW"></span></div>
+      <div class="sb-fix" id="fixPill" hidden></div>
+    </div>
+    <div class="sb-right">
+      <div class="sb-row">
+        <div class="seg" id="seg"><button data-f="work" class="on">仕事</button><button data-f="all">すべて</button></div>
+        <span class="sb-clock" id="clockTime"></span>
+      </div>
+      <div class="sb-row sm">
+        <nav class="sb-tabs" id="tabs">
+          <button data-t="today" class="on">概要</button><button data-t="lesson">時間割</button><button data-t="task">タスク</button><button data-t="plan">予定</button>
+        </nav>
+        <a class="ib" href="https://calendar.google.com/calendar/r/day" target="_blank" rel="noopener" title="Googleカレンダー" aria-label="Googleカレンダー">📅</a>
+        <button class="ib" id="refreshBtn" title="最新にする" aria-label="最新にする">↻</button>
+        <button class="ib" id="settingsBtn" title="設定" aria-label="設定">⚙</button>
       </div>
     </div>
-    <div class="tabrow">
-      <nav class="tabs" id="tabs">
-        <button data-t="today" class="on">概要</button>
-        <button data-t="lesson">時間割</button>
-        <button data-t="task">タスク</button>
-        <button data-t="plan">予定</button>
-      </nav>
-      <div class="seg" id="seg"><button data-f="work" class="on">仕事</button><button data-f="all">すべて</button></div>
-    </div>
-  </section>
+    <span id="clockDate" hidden></span>
+  </header>
 
   <div class="grid">
     <div class="colL">
-      <div class="row2" data-v="today lesson">
-        <!-- いま／次の授業（FotMobの「次の試合」） -->
-        <section class="card">
-          <div class="ch"><h3 id="nowTitle">いま</h3><span class="r" id="nowSub"></span></div>
-          <div id="now"></div>
-        </section>
-        <!-- このあと（FotMobの「チームフォーム」の位置） -->
-        <section class="card">
-          <div class="ch"><h3>このあと</h3><span class="r" id="nextSub"></span></div>
-          <div id="next"></div>
-        </section>
-      </div>
-
-      <!-- 今日のタイムライン（FotMobの「デイリーサマリー」の位置） -->
-      <section class="card" data-v="today lesson plan">
-        <div class="ch">
-          <h3>タイムライン</h3>
-          <div class="daynav">
-            <button class="ar" id="dPrev" aria-label="前の日">‹</button>
-            <b id="dLabel" title="今日にもどる"></b>
-            <button class="ar" id="dNext" aria-label="次の日">›</button>
-          </div>
-        </div>
-        <div class="allday" id="allday"></div>
-        <div id="timeline"></div>
+      <!-- いま（ここだけチェルシーブルー） -->
+      <section class="sb-now" data-v="today lesson">
+        <img class="wm" src="https://a.espncdn.com/i/teamlogos/soccer/500/363.png" alt="" aria-hidden="true">
+        <div id="now"></div>
       </section>
 
-      <!-- タスク（FotMobの順位表の形） -->
+      <!-- Today：授業・予定・タスクを1本に -->
+      <section class="card" data-v="today lesson plan">
+        <div class="sb-h"><h3 id="tlTitle">Today</h3>
+          <div class="daynav"><button class="ar" id="dPrev" aria-label="前の日">‹</button><b id="dLabel" title="今日にもどる"></b><button class="ar" id="dNext" aria-label="次の日">›</button></div>
+        </div>
+        <div class="allday" id="allday"></div>
+        <div class="sb-tl" id="timeline"></div>
+      </section>
+
+      <!-- Tasks -->
       <section class="card" data-v="today task">
-        <div class="ch"><span class="ic" style="background:#4772fa">✓</span><h3>タスク</h3><span class="r" id="taskSub"></span></div>
+        <div class="sb-h"><h3>Tasks</h3><span class="r" id="taskSub"></span></div>
         <form class="qadd" id="qadd">
           <input id="qTitle" placeholder="タスクを追加" autocomplete="off">
           <button class="pill k" type="submit">追加</button>
@@ -473,45 +647,37 @@ body[data-view="plan"] [data-v]:not([data-v*="plan"]){display:none}
           <input type="hidden" id="qList"><input type="hidden" id="qDue" value="0">
           <div class="qchips"><span id="qDueChips"><button type="button" class="chip2 sm on" data-qd="0">今日</button><button type="button" class="chip2 sm" data-qd="1">明日</button><button type="button" class="chip2 sm" data-qd="">なし</button></span><span class="qsep"></span><span id="qListChips"></span></div>
         </form>
-        <table class="tbl">
-          <thead><tr><th>#</th><th>タスク</th><th class="ls-col">リスト</th><th>期限</th><th>完了</th></tr></thead>
-          <tbody id="taskList"></tbody>
-        </table>
+        <div class="sb-tasks" id="taskList"></div>
         <div class="note" id="taskNote"></div>
       </section>
     </div>
 
     <div class="colR">
-      <!-- プレミアリーグ（FotMobの「試合」カード） -->
       <section class="card" data-v="today plan">
-        <div class="ch"><span class="epl" aria-hidden="true"></span><h3>English Premier League</h3><span class="r" id="fLive"></span></div>
+        <div class="sb-h"><h3>Premier League</h3><span class="r" id="fLive"></span></div>
         <div class="nav" style="padding-top:0"><button class="ar" id="fPrev" aria-label="前の試合日">‹</button><b id="fDate"></b><button class="ar" id="fNext" aria-label="次の試合日">›</button></div>
         <div id="football"></div>
       </section>
-
-      <!-- これからの予定 -->
       <section class="card" data-v="today plan">
-        <div class="ch"><h3>これからの予定</h3><button class="pill g sm" id="addEvent">＋ 予定を追加</button></div>
+        <div class="sb-h"><h3>Coming up</h3><button class="pill g sm" id="addEvent">＋ 予定</button></div>
         <div id="upcoming"></div>
       </section>
-
-      <!-- 残り日数 -->
       <section class="card" data-v="today plan task">
-        <div class="ch"><h3>残り日数</h3></div>
-        <div class="cds" id="countdowns"></div>
+        <div class="sb-h"><h3>Countdown</h3></div>
+        <div class="sb-cd" id="countdowns"></div>
       </section>
     </div>
   </div>
 
-  <footer>SY Matchday ver1.3 ・ <span id="status"></span></footer>
+  <footer>SY Matchday ver1.5 ・ <span id="status"></span></footer>
 </div>
 
-<nav class="tabbar" id="tabbar">
-  <button data-t="today" class="on"><span class="i">⚽</span>今日</button>
-  <button data-t="lesson"><span class="i">📋</span>時間割</button>
-  <button data-t="task"><span class="i">✅</span>タスク</button>
-  <button data-t="plan"><span class="i">📅</span>予定</button>
-  <button data-t="settings"><span class="i">⚙️</span>設定</button>
+<nav class="tabbar" id="tabbar"><!-- アイコン：Lucide v1.88.0（ISC） -->
+  <button data-t="today" class="on"><svg class="lc" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>今日</button>
+  <button data-t="lesson"><svg class="lc" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg>時間割</button>
+  <button data-t="task"><svg class="lc" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M21.801 10A10 10 0 1 1 17 3.335" /><path d="m9 11 3 3L22 4" /></svg>タスク</button>
+  <button data-t="plan"><svg class="lc" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /><path d="M8 13h.01" /><path d="M12 13h.01" /><path d="M16 13h.01" /><path d="M8 17h.01" /><path d="M12 17h.01" /><path d="M16 17h.01" /></svg>予定</button>
+  <button data-t="settings"><svg class="lc" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" /></svg>設定</button>
 </nav>
 
 <!-- 編集の窓 -->
@@ -543,15 +709,15 @@ body[data-view="plan"] [data-v]:not([data-v*="plan"]){display:none}
 <div class="sheet" id="sheet">
   <div class="box">
     <div class="bh">設定</div>
-    <p>エンブレムは、この端末の中に保存します（外には送りません）。上のヘッダーの左に入ります。</p>
+    <p>背景の写真は、この端末の中だけに保存します（外には送りません）。端末ごとに1回選んでください。写真がないときは、スタジアムの線画が入ります。</p>
+    <label>背景の写真 <button class="pill g" type="button" onclick="document.getElementById('fHero').click()">選ぶ</button></label>
     <input type="file" id="fHero" accept="image/*">
-    <label>エンブレム <button class="pill g" type="button" onclick="document.getElementById('fCrest').click()">選ぶ</button></label>
-    <input type="file" id="fCrest" accept="image/*">
+    <input type="file" id="fCrest" accept="image/*" hidden>
     <label style="gap:12px">この端末では合言葉を覚えない<input type="checkbox" id="noRem" style="width:20px;height:20px;accent-color:#00985f"></label>
     <p style="padding-top:0">職場のPCなど、ほかの人も使う端末ではオンにしてください。ブラウザを閉じると、合言葉と読んだデータが消えます。</p>
     <div class="foot">
       <button class="pill g" id="forgetBtn">合言葉を消す</button>
-      <button class="pill g" id="resetImg">エンブレムを元に戻す</button>
+      <button class="pill g" id="resetImg">写真を外す</button>
       <button class="pill k" id="closeSheet">閉じる</button>
     </div>
   </div>
@@ -559,7 +725,9 @@ body[data-view="plan"] [data-v]:not([data-v*="plan"]){display:none}
 
 <script>
 /* =========================================================
-   SY Matchday ver1.3
+   SY Matchday ver1.5
+   ・ver1.5：フォントを BIZ UDPゴシックに統一。画面下のアイコンを Lucide に
+   ・ver1.4：デザイン「Stamford Blue」（白基調・チェルシーブルーは「いま」だけ・授業のないコマは出さない・終わった予定はたたむ・背景に写真）
    ・ver1.3：タイムラインに授業のあいだのタスクを差しこむ。編集はチップ式で、NotionとTickTickの項目に合わせる
    ・ver1.2：試合は中継を待たずにすぐ読む。前に読んだ試合をすぐ出す。ふだんは3日分だけ・試合中は30秒ごと
    ・ver1.1：ライオンのロゴを、下が切れずに全体が見えるように
@@ -772,136 +940,138 @@ function tasksFor(now){
   return TASKS.filter(t=>filter==='all'||L(t).work).map(t=>Object.assign(t,{late:!t.done&&t.due&&t.due<today}));
 }
 
-// ---------- 画面をつくる ----------
+// ---------- 画面をつくる（ver1.4：Stamford Blue） ----------
+let showPast=false;
 function render(){
   if(!$('taskNote').textContent) applyTicktick();
   const now=nowDate(), nm=now.getHours()*60+now.getMinutes(), today=ymd(now);
-  $('clockDate').textContent=md(now); $('clockTime').textContent=`${now.getHours()}:${pad(now.getMinutes())}`;
+  $('clockTime').textContent=`${now.getHours()}:${pad(now.getMinutes())}`;
+  $('dateBig').textContent=`${now.getMonth()+1}月${now.getDate()}日`;
+  $('dateW').textContent=`${W[now.getDay()]}曜日`;
   $('status').textContent=STATUS;
   const s0=new Date(SEASON.start),s1=new Date(SEASON.end),rate=Math.min(1,Math.max(0,(now-s0)/(s1-s0)));
-  $('seasonLabel').textContent=`令和8年度 · 第${Math.max(1,Math.ceil(rate*38))}節 / 38`;
-
+  $('seasonLabel').textContent=`Matchday ${Math.max(1,Math.ceil(rate*38))} · Pride of London`;
+  renderFixture(now);
   const ts=tasksFor(now);
   renderNow(now,nm,today);
   renderTimeline(now);
   renderTasks(now,ts);
   renderUpcoming(now);
   renderFootball(now);
-  $('countdowns').innerHTML=COUNTDOWNS.map(c=>`<div><b>${daysUntil(c.date,now)}</b><span>${c.label}まで</span></div>`).join('');
+  const ds=COUNTDOWNS.map(c=>daysUntil(c.date,now)), near=Math.min(...ds.filter(d=>d>=0));
+  $('countdowns').innerHTML=COUNTDOWNS.map((c,i)=>`<div><b class="${ds[i]===near?'n':''}">${ds[i]}</b><span>${c.label}</span></div>`).join('');
 }
 
-// ① いま（左）と このあと（右）
+// 次のChelsea戦（ESPNの日程から）
+function renderFixture(now){
+  const g=footballList().filter(m=>m.home==='Chelsea'||m.away==='Chelsea').find(m=>m.state!=='post');
+  const el=$('fixPill'); if(!g){ el.hidden=true; return; }
+  const vs=g.home==='Chelsea'?(g.awayShort||g.away):(g.homeShort||g.home), home=g.home==='Chelsea';
+  if(g.state==='in') el.innerHTML=`Chelsea <b>試合中 ${esc(g.score||'')}</b> ${esc(g.detail||'')} ・ vs ${esc(vs)}`;
+  else { const k=daysUntil(g.date,now); el.innerHTML=`次のChelsea戦 <b>${mdS(g.date)} ${esc(g.time)}</b> ${home?'vs':'@'} ${esc(vs)} ・ ${k<=0?'今日':k===1?'明日':'あと'+k+'日'}`; }
+  el.hidden=false;
+}
+
+// ① いま（チェルシーブルーのカード）
 function renderNow(now,nm,today){
   const {items}=dayItems(today,now);
-  const main=items.filter(i=>!i.tasks||i.tasks.length||i.kind==='free');
-  const live=main.find(i=>i.state==='live'&&i.kind==='lesson')||main.find(i=>i.state==='live'&&i.kind==='ev')||main.find(i=>i.state==='live'&&i.tasks&&i.tasks.length)||main.find(i=>i.state==='live'&&i.kind==='free');
-  const nextL=items.find(i=>i.state==='up'&&i.kind==='lesson');
-  let it=live||nextL, laterDate=null;
+  const has=i=>!i.tasks||i.tasks.length;
+  const live=items.find(i=>i.state==='live'&&i.kind==='lesson')||items.find(i=>i.state==='live'&&i.kind==='ev')||items.find(i=>i.state==='live'&&i.tasks&&i.tasks.length)||items.find(i=>i.state==='live'&&i.kind==='task');
+  let it=live||items.find(i=>i.state==='up'&&i.kind==='lesson'), laterDate=null;
   if(!it){
     const fut=((DATA&&DATA.lessons)||[]).filter(l=>l.date>today&&l.period).sort((a,b)=>(a.date+a.period).localeCompare(b.date+b.period))[0];
     if(fut){ const s=SLOTS.find(x=>x.key===fut.period); it={kind:'lesson',...s,l:fut,state:'up'}; laterDate=fut.date; }
   }
   const isLive=!!(it&&it.state==='live');
-  $('nowTitle').textContent=isLive?'いま':'次の授業';
-  $('nowSub').textContent=it?(laterDate?mdS(laterDate):`${it.start}–${it.end}${it.label?' · '+it.label:''}`):'';
   let h='';
-  if(!it){ h='<div class="empty" style="border:0">これから2週間の授業は、まだ登録されていません。</div>'; }
-  else if(it.kind==='lesson'){
-    const l=it.l;
-    const mid = isLive ? `<div class="t live">${nm-toMin(it.start)+1}'</div><div class="s">残り ${toMin(it.end)-nm}分</div>`
-              : laterDate ? `<div class="t">${it.start}</div><div class="s">${mdS(laterDate)}</div>`
-              : `<div class="t">${it.start}</div><div class="s">あと ${toMin(it.start)-nm}分</div>`;
-    h=`<div class="match"><div class="side"><div class="cb" style="background:${classColor(l.cls)}">${esc(short(l.cls))}</div><span>${esc(l.cls)}</span></div>
-      <div class="mid">${mid}</div>
-      <div class="side"><div class="cb" style="background:${SUBJECT_COLOR[l.subject]||'#444'}">${esc((l.subject||'—').slice(0,2))}</div><span>${esc(l.name||l.subject)}</span></div></div>`;
-    if(isLive) h+=`<div class="nowbar"><i style="width:${((nm-toMin(it.start))/(toMin(it.end)-toMin(it.start))*100).toFixed(0)}%"></i></div>`;
-    h+= l.memo ? `<div class="nowmemo" data-edit-lesson="${esc(l.id)}" data-focus="memo">${esc(l.memo)}</div>` : '';
-    h+=`<div class="nowacts"><button class="pill gr sm" data-edit-lesson="${esc(l.id)}" data-focus="memo">${l.memo?'メモを直す':'メモを書く'}</button>${l.kanji?'<span class="st kj" style="align-self:center">漢字テスト</span>':''}
-      ${safeUrl(l.slide)?`<a class="pill g sm" href="${esc(l.slide)}" target="_blank" rel="noopener">スライド ↗</a>`:''}
-      ${safeUrl(l.url)?`<a class="pill g sm" href="${esc(l.url)}" target="_blank" rel="noopener">Notion ↗</a>`:''}</div>`;
+  if(!it){ h=`<div class="nw-lab"><span class="dot"></span><span>Full time</span></div><div class="nw-row"><div class="nw-ti">今日の予定はすべて終わりました<small>おつかれさまでした。</small></div></div>`; $('now').innerHTML=h; return; }
+  const lab = isLive ? `<span class="dot on"></span><span>Now</span> · ${it.label?it.label+' ':''}${it.start}–${it.end}` : laterDate ? `<span class="dot"></span><span>Next</span> · ${mdS(laterDate)} ${it.label}` : `<span class="dot"></span><span>Next</span> · ${it.label?it.label+' ':''}${it.start}–${it.end}`;
+  const minHtml = isLive ? `<div class="nw-min"><b>${nm-toMin(it.start)+1}'</b><span>残り ${toMin(it.end)-nm}分</span></div>`
+                : laterDate ? `<div class="nw-min"><b>${it.start}</b><span>${mdS(laterDate)}</span></div>`
+                : `<div class="nw-min"><b>${it.start}</b><span>あと ${toMin(it.start)-nm}分</span></div>`;
+  h+=`<div class="nw-lab">${lab}</div>`;
+  if(it.kind==='lesson'){
+    const l=it.l, un=unitNames(l);
+    h+=`<div class="nw-row"><div class="nw-ti">${esc(l.cls)}　${esc(l.subject)}<small>${esc(l.name||'（名前なし）')}${un&&!(l.name||'').includes(un)?' ・ '+esc(un):''}${l.kanji?' ・ 漢字テスト':''}</small></div>${minHtml}</div>`;
+    if(isLive) h+=`<div class="nw-bar"><i style="width:${((nm-toMin(it.start))/(toMin(it.end)-toMin(it.start))*100).toFixed(0)}%"></i></div>`;
+    if(l.memo) h+=`<div class="nw-memo" data-edit-lesson="${esc(l.id)}" data-focus="memo">${esc(l.memo)}</div>`;
+    h+=`<div class="nw-acts"><button class="w" data-edit-lesson="${esc(l.id)}" data-focus="memo">${l.memo?'メモを直す':'メモを書く'}</button>${safeUrl(l.slide)?`<a href="${esc(l.slide)}" target="_blank" rel="noopener">スライド</a>`:''}${safeUrl(l.url)?`<a href="${esc(l.url)}" target="_blank" rel="noopener">Notion</a>`:''}<button data-edit-lesson="${esc(l.id)}">直す</button></div>`;
   } else if(it.tasks){
-    $('nowTitle').textContent='いま';
-    const lab=it.kind==='after'?'放課後':it.kind==='break'?'昼休み':'空きコマ';
-    h=`<div class="match"><div class="side"><div class="cb free">${it.kind==='after'?'後':it.kind==='break'?'昼':'空'}</div><span>${it.label}</span></div><div class="mid"><div class="t live">${nm-toMin(it.start)+1}'</div><div class="s">${lab} · 残り ${toMin(it.end)-nm}分</div></div><div class="side"><div class="cb free">✓</div><span>タスク ${it.tasks.length}</span></div></div>`;
-    h+= it.tasks.length ? it.tasks.slice(0,3).map(t=>`<div class="nowtask">${chk(t)}<span data-edit-task="${esc(t.id)}" style="cursor:pointer">${esc(t.title)}</span></div>`).join('') : '<div class="nowtask" style="color:var(--sub);font-weight:400">この時間のタスクはありません</div>';
-    h+= it.kind==='free' ? `<div class="nowacts"><button class="pill g sm" data-new-lesson="${today}|${it.key}">＋ この時間に授業を入れる</button></div>` : '<div style="height:16px"></div>';
+    const lab2=it.kind==='after'?'放課後':it.kind==='break'?'昼休み':'空き時間';
+    h+=`<div class="nw-row"><div class="nw-ti">${lab2}<small>この時間にやること ${it.tasks.length}件</small></div>${minHtml}</div>`;
+    h+=it.tasks.slice(0,3).map(t=>`<div class="nw-task">${chk(t)}<span data-edit-task="${esc(t.id)}" style="cursor:pointer">${esc(t.title)}</span></div>`).join('');
   } else if(it.kind==='task'){
-    $('nowTitle').textContent='いま';
-    h=`<div class="nowtask" style="margin-top:8px">${chk(it.t)}<span data-edit-task="${esc(it.t.id)}" style="cursor:pointer">${esc(it.t.title)}</span></div><div style="height:16px"></div>`;
+    h+=`<div class="nw-row"><div class="nw-ti">${esc(it.t.title)}<small>${esc(L(it.t).name)}</small></div>${minHtml}</div><div class="nw-task">${chk(it.t)}<span data-edit-task="${esc(it.t.id)}" style="cursor:pointer">完了にする</span></div>`;
   } else {
     const e=it.e;
-    $('nowTitle').textContent='いま';
-    h=`<div class="match"><div class="side"><div class="cb" style="background:${esc(e.color)};border-radius:12px">予</div><span>${esc(e.cal)}</span></div><div class="mid"><div class="t live">${nm-toMin(it.start)+1}'</div><div class="s">残り ${toMin(it.end)-nm}分</div></div><div class="side"><span style="white-space:normal;font-weight:600">${esc(e.title)}</span></div></div>`;
-    h+= e.editable ? `<div class="nowacts"><button class="pill g sm" data-edit-event="${esc(e.id)}">直す</button></div>` : '<div style="height:16px"></div>';
+    h+=`<div class="nw-row"><div class="nw-ti">${esc(e.title)}<small>${esc(e.cal)}</small></div>${minHtml}</div>${e.editable?`<div class="nw-acts"><button class="w" data-edit-event="${esc(e.id)}">直す</button></div>`:''}`;
+  }
+  // 終わったばかりの授業 → 振り返り
+  const prev=items.filter(i=>i.kind==='lesson'&&i.state==='ft').pop();
+  if(prev && nm-toMin(prev.end)<=30 && !(live&&live.kind==='lesson')) h+=`<div class="nw-hint">✍️ ${prev.label} ${esc(prev.l.cls)} の振り返り<button data-edit-lesson="${esc(prev.l.id)}" data-focus="memo">書く</button></div>`;
+  // NEXT：このあとにやること（1つ）と、次の授業
+  if(!laterDate){
+    const flat=[]; items.filter(i=>i.state==='up'&&i!==it).forEach(i=>{ if(i.kind==='lesson'||i.kind==='ev') flat.push({i}); else if(i.kind==='task') flat.push({i,t:i.t}); else if(i.tasks) i.tasks.forEach(t=>flat.push({i,t})); });
+    const f=flat[0], nl=items.find(i=>i.state==='up'&&i!==it&&i.kind==='lesson');
+    if(f){
+      const sameTime=flat.filter(x=>x.i===f.i).length;
+      const txt=f.t?`<span data-edit-task="${esc(f.t.id)}">${esc(f.t.title)}</span>${sameTime>1?` ほか${sameTime-1}件`:''}`:f.i.kind==='lesson'?`<span data-edit-lesson="${esc(f.i.l.id)}">${f.i.label} ${esc(f.i.l.cls)} ${esc(f.i.l.subject)}</span>`:esc(f.i.e.title);
+      const right=nl&&nl!==f.i?`<span class="r">${nl.start} ${nl.label} ${esc(nl.l.cls)} ${esc(nl.l.subject)}</span>`:'';
+      h+=`<div class="nw-next"><span class="k">Next</span><b>${f.i.kind==='task'||f.i.kind==='lesson'||f.i.kind==='ev'?f.i.start:f.i.start}</b>${txt}${right}</div>`;
+    }
   }
   $('now').innerHTML=h;
-
-  // このあと：振り返り → 次の3つ
-  let n='';
-  const prev=items.filter(i=>i.kind==='lesson'&&i.state==='ft').pop();
-  if(prev && nm-toMin(prev.end)<=30 && !(live&&live.kind==='lesson')) n+=`<div class="nx hint"><span>✍️</span><span class="tx">${prev.label} ${esc(prev.l.cls)} の振り返り</span><button class="pill k sm" data-edit-lesson="${esc(prev.l.id)}" data-focus="memo">書く</button></div>`;
-  // 次の4件：授業・予定・時刻つきタスク・すき間のタスク（1つずつ）
-  const flat=[];
-  items.filter(i=>i.state==='up'&&i!==it).forEach(i=>{
-    if(i.kind==='lesson'||i.kind==='ev') flat.push({i});
-    else if(i.kind==='task') flat.push({i,t:i.t});
-    else if(i.tasks) i.tasks.forEach(t=>flat.push({i,t}));
-  });
-  const after=flat.slice(0,4);
-  n+=after.map(({i:a,t})=>{
-    if(a.kind==='lesson') return `<div class="nx click" data-edit-lesson="${esc(a.l.id)}"><span class="t">${a.start}</span><span class="cb" style="background:${classColor(a.l.cls)}">${esc(short(a.l.cls))}</span><span class="tx">${a.label} ${esc(a.l.subject)}<small>${esc(a.l.name||'')}</small></span></div>`;
-    if(a.kind==='ev') return `<div class="nx ${a.e.editable?'click':''}" ${a.e.editable?`data-edit-event="${esc(a.e.id)}"`:''}><span class="t">${a.start}</span><span class="cb" style="background:${esc(a.e.color)};border-radius:8px">予</span><span class="tx">${esc(a.e.title)}<small>${esc(a.e.cal)}</small></span></div>`;
-    const lab=a.kind==='task'?'':a.kind==='after'?'放課後':a.kind==='break'?'昼':a.label;
-    return `<div class="nx"><span class="t">${a.start}</span><span class="cb" style="background:${L(t).color}">✓</span><span class="tx" style="display:flex;align-items:center;gap:8px">${chk(t)}<span data-edit-task="${esc(t.id)}" style="cursor:pointer;overflow:hidden;text-overflow:ellipsis">${esc(t.title)}</span><small>${lab}</small></span></div>`;
-  }).join('');
-  $('next').innerHTML=n||'<div class="empty">今日のこのあとの予定はありません。</div>';
-  $('nextSub').textContent=after.length?`${after.length}件`:'';
 }
 
-// ② タイムライン（授業・予定・タスクを1本に）
+// ② Today：線と点。授業のないコマは出さない
 function taskLine(t){
-  const pr=t.prio>=5?'<span class="pf h">!!!</span>':t.prio>=3?'<span class="pf m">!!</span>':t.prio>=1?'<span class="pf l">!</span>':'';
-  return `<div class="ttask">${chk(t)}<span class="tt" data-edit-task="${esc(t.id)}">${esc(t.title)}</span>${pr}${t.late?'<span class="lt">期限切れ</span>':''}<i style="background:${L(t).color}" title="${esc(L(t).name)}"></i></div>`;
+  return `<div class="tk ${t.done?'done':''}">${chk(t)}<span class="tt" data-edit-task="${esc(t.id)}">${esc(t.title)}</span>${t.prio>=5?'<span class="hi" title="大事さ：高"></span>':''}${t.late?`<span class="lt2">${t.due?`${+t.due.slice(5,7)}/${+t.due.slice(8)} `:''}期限切れ</span>`:''}${(t.items||[]).length?`<small style="color:var(--sub);font-size:12px">☑ ${(t.items||[]).filter(i=>i.done).length}/${t.items.length}</small>`:''}</div>`;
 }
 function renderTimeline(now){
   const date=ymd(addDays(now,dayOff));
-  $('dLabel').textContent=(dayOff===0?'今日 ':dayOff===1?'明日 ':'')+md(addDays(now,dayOff));
+  $('dLabel').textContent=(dayOff===0?'今日':dayOff===1?'明日':dayOff===-1?'昨日':'')+(dayOff>=-1&&dayOff<=1?' ':'')+mdS(date);
+  $('tlTitle').textContent=dayOff===0?'Today':dayOff===1?'Tomorrow':'Day';
   const {items,allDay,isToday}=dayItems(date,now);
-  $('allday').innerHTML=allDay.map(e=>`<button ${e.editable?`data-edit-event="${esc(e.id)}"`:''}><i style="background:${esc(e.color)}"></i>終日 · ${esc(e.title)}</button>`).join('')+`<button data-new-task="${date}" class="addt">＋ タスク</button>`;
+  const firstFree=(items.find(i=>i.kind==='free'&&i.state!=='ft')||{}).key||'1';
+  $('allday').innerHTML=allDay.map(e=>`<button ${e.editable?`data-edit-event="${esc(e.id)}"`:''}>終日 · ${esc(e.title)}</button>`).join('')+`<button data-new-task="${date}" class="addt">＋ タスク</button><button data-new-lesson="${date}|${firstFree}" class="addt">＋ 授業</button>`;
   const nm=now.getHours()*60+now.getMinutes();
+  const shown=items.filter(i=>!i.tasks||i.tasks.length);   // 空きコマ・昼休み・放課後は、タスクがあるときだけ
+  const past=isToday?shown.filter(i=>i.state==='ft'):[];
   let html='', lineDone=!isToday;
-  items.forEach(it=>{
-    if(it.kind==='break'&&!it.tasks.length&&it.state==='ft') return;
-    if(!lineDone && toMin(it.start)>nm){ html+=`<div class="nowline"><span>いま ${now.getHours()}:${pad(now.getMinutes())}</span></div>`; lineDone=true; }
-    const st=it.state==='live'?`<span class="st live">${nm-toMin(it.start)+1}'</span>`:it.state==='ft'&&isToday?'<span class="st">FT</span>':'';
-    let bd='', ac='', cls='';
+  if(past.length) html+=`<div class="fold" id="foldBtn">${showPast?'▾ 終わった予定をたたむ':`▸ 終わった予定 ${past.length}件`}</div>`;
+  shown.forEach(it=>{
+    if(it.state==='ft'&&isToday&&!showPast) return;
+    if(!lineDone && toMin(it.start)>nm){ html+=`<div class="nowline"><span>${now.getHours()}:${pad(now.getMinutes())}</span><em></em></div>`; lineDone=true; }
+    const lv=it.state==='live'?`<span class="lv">${nm-toMin(it.start)+1}'</span>`:'';
+    let bd='', ac='', cls=it.kind, t=`${it.start}<small>${it.end}</small>`;
     if(it.kind==='lesson'){
       const l=it.l, un=unitNames(l);
-      bd=`<div class="cb" style="background:${classColor(l.cls)}">${esc(short(l.cls))}</div><div class="tx"><div class="a"><span class="pd">${it.label}</span>${esc(l.cls)} ${esc(l.subject)} ${st}${l.kanji?'<span class="st kj">漢字</span>':''}${un?`<span class="un">${esc(un)}</span>`:''}</div><div class="b">${esc(l.name||'（名前なし）')}${l.memo?' ・ '+esc(firstLine(l.memo)):''}</div></div>`;
-      ac=(it.state==='ft'&&isToday?`<button class="pill k sm" data-edit-lesson="${esc(l.id)}" data-focus="memo">振り返り</button>`:'')+`<button class="pill g sm" data-edit-lesson="${esc(l.id)}">直す</button>`;
+      bd=`<div class="a"><span class="cl">${esc(l.cls)}</span>${esc(l.subject)} ${lv}${un?`<span class="tg2">${esc(un)}</span>`:''}${l.kanji?'<span class="tg2 k">漢字</span>':''}</div><div class="b">${esc(l.name||'（名前なし）')}${l.memo?' ・ '+esc(firstLine(l.memo)):''}</div>`;
+      ac=(it.state==='ft'&&isToday?`<button class="k" data-edit-lesson="${esc(l.id)}" data-focus="memo">振り返り</button>`:'')+`<button data-edit-lesson="${esc(l.id)}">直す</button>`;
     } else if(it.tasks){
-      const lab=it.kind==='after'?'放課後':it.kind==='break'?'給食・昼休み・清掃':'空きコマ';
-      bd=`<div class="cb free">${it.kind==='after'?'後':it.kind==='break'?'昼':'空'}</div><div class="tx"><div class="a"><span class="pd">${it.label}</span>${lab} ${st}</div>${it.tasks.map(taskLine).join('')}</div>`;
-      ac=(it.kind==='free'?`<button class="pill g sm" data-new-lesson="${date}|${it.key}">＋ 授業</button>`:'');
-      cls=it.kind==='break'&&!it.tasks.length?'thin':'';
+      cls='gap';
+      const lab=it.kind==='after'?'この時間にやること':it.kind==='break'?'昼休み':`${it.label} 空き`;
+      if(it.kind==='after') t='放課後';
+      bd=`<div class="a">${lab} ${lv}</div>${it.tasks.map(taskLine).join('')}`;
     } else if(it.kind==='task'){
-      bd=`<div class="cb" style="background:${L(it.t).color}">✓</div><div class="tx">${taskLine(it.t)}</div>`;
-      cls='tk';
+      t=it.start; bd=taskLine(it.t);
     } else {
       const e=it.e;
-      bd=`<div class="cb" style="background:${esc(e.color)}">予</div><div class="tx"><div class="a">${esc(e.title)} ${st}</div><div class="b">${e.start}–${e.end} ・ ${esc(e.cal)}</div></div>`;
-      if(e.editable) ac=`<button class="pill g sm" data-edit-event="${esc(e.id)}">直す</button>`;
+      cls='ev';
+      bd=`<div class="a">${esc(e.title)} ${lv}</div><div class="b">${esc(e.cal)}</div>`;
+      if(e.editable) ac=`<button data-edit-event="${esc(e.id)}">直す</button>`;
     }
-    html+=`<div class="tr ${it.kind==='ev'?'ev':''} ${it.state} ${cls}"><div class="tm">${it.start}${it.kind==='task'?'':`<small>${it.end}</small>`}</div><div class="bd">${bd}</div><div class="ac">${ac}</div></div>`;
+    html+=`<div class="it ${cls} ${it.state}"><div class="t">${t}</div><div class="rail"><i></i></div><div style="min-width:0">${bd}</div><div class="ac">${ac}</div></div>`;
   });
-  if(!lineDone) html+=`<div class="nowline"><span>いま ${now.getHours()}:${pad(now.getMinutes())}</span></div>`;
-  if(!items.some(i=>i.kind==='lesson')) html=`<div class="empty">この日の授業は、まだ登録されていません。空きコマの「＋ 授業」から入れられます。</div>`+html;
+  if(!lineDone) html+=`<div class="nowline"><span>${now.getHours()}:${pad(now.getMinutes())}</span><em></em></div>`;
+  if(!shown.length) html+=`<div class="empty2">この日の予定はありません。「＋ 授業」「＋ タスク」から入れられます。</div>`;
   $('timeline').innerHTML=html;
+  const fb=$('foldBtn'); if(fb) fb.onclick=()=>{ showPast=!showPast; renderTimeline(nowDate()); };
 }
 // 単元の名前（授業についている単元のつながりから）
 function unitNames(l){ const U=(DATA&&DATA.units&&DATA.units.list)||[]; return (l.units||[]).map(id=>(U.find(u=>u.id===id)||{}).name).filter(Boolean).join('・'); }
 
-// ③ タスク（順位表の形）
+// ③ Tasks：色は使わない。期限切れだけ赤い文字
 function renderTasks(now,ts){
   const today=ymd(now), tomorrow=ymd(addDays(now,1));
   const groups=[
@@ -913,18 +1083,15 @@ function renderTasks(now,ts){
   ];
   const nDone=ts.filter(t=>t.done).length, nToday=ts.filter(t=>!t.done&&(t.due===today||t.late)).length;
   $('taskSub').textContent=`今日 ${nDone} 完了 ・ 残り ${nToday}`;
-  let i=0;
-  $('taskList').innerHTML=groups.filter(g=>g[2].length).map(([n,c,list])=>`<tr class="grp ${c}"><td colspan="5">${n}（${list.length}）</td></tr>`+
+  $('taskList').innerHTML=groups.filter(g=>g[2].length).map(([n,c,list])=>`<div class="tgp ${c}">${n}</div>`+
     list.sort((a,b)=>(b.prio-a.prio)).map(t=>{
-      const d=t.due?new Date(t.due+'T00:00:00'):null; i++;
-      return `<tr class="${t.done?'done':''}"><td><span class="bar" style="background:${t.late?'var(--red)':L(t).color}"></span><span class="no">${i}</span></td>
-        <td class="tt" data-edit-task="${esc(t.id)}">${esc(t.title)}</td>
-        <td class="ls ls-col"><i style="background:${L(t).color}"></i>${esc(L(t).name)}</td>
-        <td class="du ${t.late?'late':''}">${d?`${d.getMonth()+1}/${d.getDate()}`:'—'}${t.time?' '+t.time:''}</td><td>${chk(t)}</td></tr>`;
-    }).join('')).join('') || '<tr><td colspan="5" class="empty" style="border:0">タスクはありません。</td></tr>';
+      const d=t.due?`${+t.due.slice(5,7)}/${+t.due.slice(8)}`:'';
+      const when=t.late?d:(t.due===today?(t.time||''):t.due===tomorrow?(t.time?'明日 '+t.time:''):d);
+      return `<div class="trw ${t.done?'done':''}">${chk(t)}<span class="tt" data-edit-task="${esc(t.id)}">${esc(t.title)}</span>${t.prio>=5?'<span class="hi"></span>':''}<small class="${t.late?'late':''}">${when}</small></div>`;
+    }).join('')).join('') || '<div class="empty2" style="padding-left:0">タスクはありません。</div>';
 }
 
-// ④ これからの予定（明日から7日）
+// ④ Coming up（明日から7日）
 function renderUpcoming(now){
   const D=DATA||{events:[]}; let h='';
   for(let k=1;k<=7;k++){
@@ -932,9 +1099,9 @@ function renderUpcoming(now){
     const es=D.events.filter(e=>e.date===ds&&(filter==='all'||e.work));
     const ls=((DATA&&DATA.lessons)||[]).filter(l=>l.date===ds).length;
     if(!es.length) continue;
-    h+=`<div class="dhd">${k===1?'明日 · ':''}${mdS(ds)}${ls?` ・ 授業${ls}コマ`:''}</div>`+es.map(e=>`<div class="erow ${e.editable?'can':''}" ${e.editable?`data-edit-event="${esc(e.id)}"`:''}><span class="t">${e.allDay?'終日':e.start}</span><i style="background:${esc(e.color)}"></i><span class="n">${esc(e.title)}</span><span class="c">${esc(e.cal)}</span></div>`).join('');
+    h+=`<div class="dhd">${k===1?'明日 · ':''}${mdS(ds)}${ls?` ・ 授業${ls}コマ`:''}</div>`+es.map(e=>`<div class="erow ${e.editable?'can':''}" ${e.editable?`data-edit-event="${esc(e.id)}"`:''}><span class="t">${e.allDay?'終日':e.start}</span><span class="n">${esc(e.title)}</span><span class="c">${esc(e.cal)}</span></div>`).join('');
   }
-  $('upcoming').innerHTML=h||'<div class="empty">これから7日の予定はありません。</div>';
+  $('upcoming').innerHTML=h||'<div class="empty2" style="padding-left:0">これから7日の予定はありません。</div>';
 }
 
 // ⑤ プレミアリーグ（全試合・ESPNのデータ。試合日ごと）
@@ -1367,10 +1534,9 @@ function toast(msg,tag){ $('toastTag').textContent=tag||'OK'; $('toastTag').clas
 
 // ---------- 写真・エンブレム ----------
 const DEFAULT_CREST=`<svg viewBox="0 0 100 116" width="50" height="58" xmlns="http://www.w3.org/2000/svg"><path d="M50 3 L94 16 V56 C94 84 74 104 50 113 C26 104 6 84 6 56 V16 Z" fill="#0b2b9c"/><rect x="30" y="82" width="40" height="5" fill="#00985f"/><text x="50" y="70" text-anchor="middle" font-family="Inter,sans-serif" font-size="36" font-weight="800" fill="#fff">SY</text></svg>`;
-function applyImages(){ const h=localStorage.getItem('syMatchday.hero'),c=localStorage.getItem('syMatchday.crest'); $('crest').innerHTML=c?`<img src="${c}" alt="">`:DEFAULT_CREST;  }
+function applyImages(){ const h=localStorage.getItem('syMatchday.hero'); document.body.classList.toggle('has-photo',!!h); if(h) document.body.style.setProperty('--hero',`url(${h})`); else document.body.style.removeProperty('--hero'); }
 function loadImage(file,key,max){ const r=new FileReader(); r.onload=()=>{const img=new Image(); img.onload=()=>{const k=Math.min(1,max/Math.max(img.width,img.height)); const cv=document.createElement('canvas'); cv.width=img.width*k; cv.height=img.height*k; cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height); try{localStorage.setItem(key,cv.toDataURL(key.endsWith('crest')?'image/png':'image/jpeg',.85))}catch(err){alert('写真が大きすぎて保存できませんでした。もう少し小さい写真を選んでください。')} applyImages();}; img.src=r.result}; r.readAsDataURL(file); }
-$('fHero').onchange=e=>e.target.files[0]&&loadImage(e.target.files[0],'syMatchday.hero',1400);
-$('fCrest').onchange=e=>e.target.files[0]&&loadImage(e.target.files[0],'syMatchday.crest',400);
+$('fHero').onchange=e=>e.target.files[0]&&loadImage(e.target.files[0],'syMatchday.hero',1600);
 $('resetImg').onclick=()=>{localStorage.removeItem('syMatchday.hero');localStorage.removeItem('syMatchday.crest');applyImages()};
 $('forgetBtn').onclick=()=>{ if(confirm('この端末から合言葉を消しますか？（もう一度入れれば使えます）')){SS().removeItem(KEY);SS().removeItem(CACHE);location.reload();} };
 $('settingsBtn').onclick=()=>$('sheet').classList.add('open');
