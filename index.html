@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
 <title>SY Matchday</title>
-<!-- SY Matchday ver1.8（時刻は日付の横・追加は受信トレイ・いつもすべて表示・BIZ UDPゴシック・Lucideのアイコン・デザイン Stamford Blue・タスクを差しこむタイムライン・チップ式の編集・試合の読みこみを速く・ライオンのロゴの切り取りを直す・プレミアリーグを画面からESPNへ直接読む・English Premier League とライオンのロゴ） -->
+<!-- SY Matchday ver1.9（追加は受信トレイに固定・時刻は日付の横・追加は受信トレイ・いつもすべて表示・BIZ UDPゴシック・Lucideのアイコン・デザイン Stamford Blue・タスクを差しこむタイムライン・チップ式の編集・試合の読みこみを速く・ライオンのロゴの切り取りを直す・プレミアリーグを画面からESPNへ直接読む・English Premier League とライオンのロゴ） -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
@@ -610,7 +610,7 @@ svg text{font-family:'BIZ UDPGothic',sans-serif}
 <div class="wrap">
   <header class="sb-top">
     <div class="sb-id">
-      <div class="sb-meta"><span class="g"></span><span id="seasonLabel"></span></div>
+      <div class="sb-meta"><span id="seasonLabel"></span></div>
       <div class="sb-date"><span id="dateBig"></span><span class="w" id="dateW"></span><span class="sb-time" id="clockTime"></span></div>
       <div class="sb-fix" id="fixPill" hidden></div>
     </div>
@@ -648,11 +648,11 @@ svg text{font-family:'BIZ UDPGothic',sans-serif}
       <section class="card" data-v="today task">
         <div class="sb-h"><h3>Tasks</h3><span class="r" id="taskSub"></span></div>
         <form class="qadd" id="qadd">
-          <input id="qTitle" placeholder="タスクを追加（受信トレイ・今日）" autocomplete="off">
+          <input id="qTitle" placeholder="タスクを追加" autocomplete="off">
           <button class="pill k" type="submit">追加</button>
           <button class="pill g" type="button" id="qMore" title="くわしく入れる">詳しく</button>
           <input type="hidden" id="qList"><input type="hidden" id="qDue" value="0">
-          <div class="qchips" hidden><span id="qDueChips"><button type="button" class="chip2 sm on" data-qd="0">今日</button><button type="button" class="chip2 sm" data-qd="1">明日</button><button type="button" class="chip2 sm" data-qd="">なし</button></span><span class="qsep"></span><span id="qListChips"></span></div>
+          
         </form>
         <div class="sb-tasks" id="taskList"></div>
         <div class="note" id="taskNote"></div>
@@ -677,7 +677,7 @@ svg text{font-family:'BIZ UDPGothic',sans-serif}
     </div>
   </div>
 
-  <footer>SY Matchday ver1.8 ・ <span id="status"></span></footer>
+  <footer>SY Matchday ver1.9 ・ <span id="status"></span></footer>
 </div>
 
 <nav class="tabbar" id="tabbar"><!-- アイコン：Lucide v1.88.0（ISC） -->
@@ -734,6 +734,7 @@ svg text{font-family:'BIZ UDPGothic',sans-serif}
 <script>
 /* =========================================================
    SY Matchday ver1.5
+   ・ver1.9：タスクの追加欄の選択肢（期限・リスト）をなくし、受信トレイ・今日に固定。MATCHDAY の横の丸をなくす
    ・ver1.8：時刻を日付の横に小さく。次のChelsea戦を1行に。Coming up は予定のある2日分（もっと見る）。Tasks は期限切れ・今日・明日だけ
    ・ver1.7：タスクの追加欄はいつも受信トレイ・今日（選択肢を出さない）。Countdown を Premier League の上に
    ・ver1.6：「仕事／すべて」の切りかえをなくし、いつもすべてを表示
@@ -1499,10 +1500,10 @@ function applyTicktick(){
 function fillLists(){
   const cur=$('qList').value; const opts=Object.entries(LISTS);
   const v=LISTS.inbox?'inbox':(opts[0]||['inbox'])[0]; $('qList').value=v;   // 追加欄は、いつも受信トレイ
-  $('qListChips').innerHTML=opts.map(([k,l])=>`<button type="button" class="chip2 sm ${k===v?'on':''}" data-ql="${esc(k)}"><i style="background:${l.color}"></i>${esc(l.name)}</button>`).join('');
+  if($('qListChips')) $('qListChips').innerHTML=opts.map(([k,l])=>`<button type="button" class="chip2 sm ${k===v?'on':''}" data-ql="${esc(k)}"><i style="background:${l.color}"></i>${esc(l.name)}</button>`).join('');
 }
-$('qListChips').addEventListener('click',e=>{ const b=e.target.closest('[data-ql]'); if(!b) return; $('qList').value=b.dataset.ql; fillLists(); });
-$('qDueChips').addEventListener('click',e=>{ const b=e.target.closest('[data-qd]'); if(!b) return; $('qDue').value=b.dataset.qd; [...$('qDueChips').children].forEach(x=>x.classList.toggle('on',x===b)); });
+if($('qListChips')) $('qListChips').addEventListener('click',e=>{ const b=e.target.closest('[data-ql]'); if(!b) return; $('qList').value=b.dataset.ql; fillLists(); });
+if($('qDueChips')) $('qDueChips').addEventListener('click',e=>{ const b=e.target.closest('[data-qd]'); if(!b) return; $('qDue').value=b.dataset.qd; [...$('qDueChips').children].forEach(x=>x.classList.toggle('on',x===b)); });
 $('qadd').addEventListener('submit',e=>{
   e.preventDefault(); const v=$('qTitle').value.trim(); if(!v){ $('qTitle').focus(); return; }
   const d=$('qDue').value, due=d===''?'':ymd(addDays(nowDate(),+d)), list=$('qList').value;
