@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
 <title>SY Matchday</title>
-<!-- SY Matchday ver1.0（プレミアリーグを画面からESPNへ直接読む・English Premier League とライオンのロゴ） -->
+<!-- SY Matchday ver1.1（ライオンのロゴの切り取りを直す・プレミアリーグを画面からESPNへ直接読む・English Premier League とライオンのロゴ） -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
@@ -262,7 +262,7 @@ body[data-view="plan"] [data-v]:not([data-v*="plan"]){display:none}
   .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
 }
 /* ライオンのロゴ（リーグのロゴから、ライオンの部分だけを見せる） */
-.epl{width:30px;height:30px;flex:none;background:url(https://a.espncdn.com/i/leaguelogos/soccer/500/23.png) no-repeat;background-size:200% auto;background-position:52% 6%}
+.epl{width:30px;height:30px;flex:none;background:url(https://a.espncdn.com/i/leaguelogos/soccer/500/23.png) no-repeat;background-size:53px 53px;background-position:-11.5px -2px}
 /* ===== ver0.8：FotMobのチームページの並び ===== */
 .head .hd{display:flex;align-items:center;gap:18px;padding:24px 28px 8px}
 .head .crest{width:58px;height:58px;flex:none;display:grid;place-items:center}
@@ -465,7 +465,7 @@ body[data-view="plan"] [data-v]:not([data-v*="plan"]){display:none}
     </div>
   </div>
 
-  <footer>SY Matchday ver1.0 ・ <span id="status"></span></footer>
+  <footer>SY Matchday ver1.1 ・ <span id="status"></span></footer>
 </div>
 
 <nav class="tabbar" id="tabbar">
@@ -521,7 +521,8 @@ body[data-view="plan"] [data-v]:not([data-v*="plan"]){display:none}
 
 <script>
 /* =========================================================
-   SY Matchday ver1.0
+   SY Matchday ver1.1
+   ・ver1.1：ライオンのロゴを、下が切れずに全体が見えるように
    ・ver1.0：試合は画面（ブラウザ）からESPNへ直接読む（Googleからは断られるため）。名前を English Premier League に、アイコンをライオンに
    ・ver0.9：プレミア20チームのロゴの一覧を画面に持たせ、カレンダーから読んだ試合にもロゴを出す
    ・ver0.8：FotMobのチームページの並び。右上のスコアをやめ、プレミアリーグ全試合（ロゴ・結果・ライブスコア）を右の列に
