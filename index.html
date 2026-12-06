@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
 <title>SY Matchday</title>
-<!-- SY Matchday ver0.9（プレミア20チームのロゴを画面にも持たせる） -->
+<!-- SY Matchday ver1.0（プレミアリーグを画面からESPNへ直接読む・English Premier League とライオンのロゴ） -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
@@ -261,6 +261,8 @@ body[data-view="plan"] [data-v]:not([data-v*="plan"]){display:none}
   .tabbar button.on .i{filter:none;opacity:1}
   .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
 }
+/* ライオンのロゴ（リーグのロゴから、ライオンの部分だけを見せる） */
+.epl{width:30px;height:30px;flex:none;background:url(https://a.espncdn.com/i/leaguelogos/soccer/500/23.png) no-repeat;background-size:200% auto;background-position:52% 6%}
 /* ===== ver0.8：FotMobのチームページの並び ===== */
 .head .hd{display:flex;align-items:center;gap:18px;padding:24px 28px 8px}
 .head .crest{width:58px;height:58px;flex:none;display:grid;place-items:center}
@@ -444,7 +446,7 @@ body[data-view="plan"] [data-v]:not([data-v*="plan"]){display:none}
     <div class="colR">
       <!-- プレミアリーグ（FotMobの「試合」カード） -->
       <section class="card" data-v="today plan">
-        <div class="ch"><span class="ic" style="background:#3d195b">⚽</span><h3>プレミアリーグ</h3><span class="r" id="fLive"></span></div>
+        <div class="ch"><span class="epl" aria-hidden="true"></span><h3>English Premier League</h3><span class="r" id="fLive"></span></div>
         <div class="nav" style="padding-top:0"><button class="ar" id="fPrev" aria-label="前の試合日">‹</button><b id="fDate"></b><button class="ar" id="fNext" aria-label="次の試合日">›</button></div>
         <div id="football"></div>
       </section>
@@ -463,7 +465,7 @@ body[data-view="plan"] [data-v]:not([data-v*="plan"]){display:none}
     </div>
   </div>
 
-  <footer>SY Matchday ver0.9 ・ <span id="status"></span></footer>
+  <footer>SY Matchday ver1.0 ・ <span id="status"></span></footer>
 </div>
 
 <nav class="tabbar" id="tabbar">
@@ -519,7 +521,8 @@ body[data-view="plan"] [data-v]:not([data-v*="plan"]){display:none}
 
 <script>
 /* =========================================================
-   SY Matchday ver0.9
+   SY Matchday ver1.0
+   ・ver1.0：試合は画面（ブラウザ）からESPNへ直接読む（Googleからは断られるため）。名前を English Premier League に、アイコンをライオンに
    ・ver0.9：プレミア20チームのロゴの一覧を画面に持たせ、カレンダーから読んだ試合にもロゴを出す
    ・ver0.8：FotMobのチームページの並び。右上のスコアをやめ、プレミアリーグ全試合（ロゴ・結果・ライブスコア）を右の列に
    ・ver0.7：ホーム画面のアイコン、検索にのせない設定、「この端末では合言葉を覚えない」
@@ -623,13 +626,45 @@ async function api(action,payload){
   if(!j.ok) throw new Error(j.error||'うまくいきませんでした');
   return j;
 }
+// ---------- プレミアリーグ：ブラウザからESPNを直接読む（ver1.0） ----------
+const ESPN_URL='https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=';
+const JST=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
+function espnMatch(e){
+  try{
+    const c=e.competitions[0], st=e.status.type;
+    const h=c.competitors.find(x=>x.homeAway==='home'), a=c.competitors.find(x=>x.homeAway==='away');
+    const [d,t]=JST.format(new Date(e.date)).split(' ');
+    return { id:e.id, date:d, time:t.slice(0,5), state:st.state, detail:st.shortDetail||'',
+      home:h.team.displayName, homeShort:h.team.shortDisplayName||h.team.displayName, homeBadge:h.team.logo||'',
+      away:a.team.displayName, awayShort:a.team.shortDisplayName||a.team.displayName, awayBadge:a.team.logo||'',
+      score: st.state==='pre'?'':`${h.score||0}-${a.score||0}` };
+  }catch(err){ return null; }
+}
+// days：読む日（今日からの日数）。null なら3日前〜10日後
+async function loadFootball(days){
+  const now=new Date(); days=days||Array.from({length:14},(_,i)=>i-3);
+  const keys=days.map(k=>{ const d=new Date(now.getTime()+k*864e5); return d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate()); });
+  const res=await Promise.all(keys.map(k=>fetch(ESPN_URL+k).then(r=>r.ok?r.json():null).catch(()=>null)));
+  if(res.every(r=>!r)) throw new Error('ESPNを読めませんでした');
+  const got=[]; res.forEach(r=>{ (r&&r.events||[]).forEach(ev=>{ const m=espnMatch(ev); if(m) got.push(m); }); });
+  // 一部の日だけ読んだときは、前のデータに上書きする
+  const map={}; (days.length<14&&DATA&&DATA.footballSource==='espn'?DATA.football:[]).forEach(m=>map[m.id]=m);
+  got.forEach(m=>map[m.id]=m);
+  const list=Object.values(map).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+  if(!DATA) DATA={lessons:[],events:[],football:[]};
+  DATA.football=list; DATA.footballSource='espn';
+  return list;
+}
+
 async function load(){
-  if(isDemo()){ if(!DATA) DATA=demoData(); MODE='demo'; STATUS='仮のデータで表示しています（保存はされません）'; render(); return; }
+  if(isDemo()){ if(!DATA) DATA=demoData(); MODE='demo'; STATUS='仮のデータで表示しています（保存はされません）'; try{ await loadFootball(); }catch(e){} render(); return; }
   if(!SS().getItem(KEY)){ askSecret(); return; }
   MODE='live'; STATUS='読みこみ中…'; $('status').textContent=STATUS;
   try{
     const j=await api('data');
-    DATA=j; try{SS().setItem(CACHE,JSON.stringify(j))}catch(e){}
+    DATA=j;
+    try{ await loadFootball(); }catch(e){ /* ESPNが読めないときは、中継のカレンダーの日程のまま */ }
+    try{SS().setItem(CACHE,JSON.stringify(DATA))}catch(e){}
     applyTicktick();
     const u=new Date(j.updated); STATUS=`最終更新 ${u.getHours()}:${pad(u.getMinutes())}（Notion・Googleカレンダー）`;
   }catch(e){
@@ -871,7 +906,7 @@ function renderFootball(now){
 }
 // 試合中は、試合だけ1分ごとに読み直す
 function liveWatch(on){
-  if(on&&!liveTimer&&MODE==='live'){ liveTimer=setInterval(async()=>{ try{ const j=await api('football'); DATA.football=j.football; DATA.footballSource=j.footballSource; saveCache(); renderFootball(nowDate()); }catch(e){} },60000); }
+  if(on&&!liveTimer){ liveTimer=setInterval(async()=>{ try{ await loadFootball([-1,0,1]); saveCache(); renderFootball(nowDate()); }catch(e){} },60000); }
   if(!on&&liveTimer){ clearInterval(liveTimer); liveTimer=null; }
 }
 
