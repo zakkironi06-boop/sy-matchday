@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="icon" type="image/png" href="favicon.png?v=2">
 <title>SY Matchday</title>
-<!-- SY Matchday ver2.7（時計に秒・日付をマッチデー・プログラム風に・Notta・リンク集・Apple Music・GOALを青に・上の切り替えをなくす・今日の一冊の表紙・今日の一冊・大事さの色分け・何時間目の札・フォントを端末の画面用に（Windows＝Segoe UI＋Yu Gothic UI）・スマホにも更新ボタン・アイコンはChelseaのエンブレム・追加は受信トレイに固定・時刻は日付の横・追加は受信トレイ・いつもすべて表示・BIZ UDPゴシック・Lucideのアイコン・デザイン Stamford Blue・タスクを差しこむタイムライン・チップ式の編集・試合の読みこみを速く・ライオンのロゴの切り取りを直す・プレミアリーグを画面からESPNへ直接読む・English Premier League とライオンのロゴ） -->
+<!-- SY Matchday ver3.0（次のChelsea戦からFotMobへ・リンクのアイコンを選べる・リンクを右上のアイコンに・試合からFotMobへ・Apple Musicを今日の一冊の下に・時計に秒・日付をマッチデー・プログラム風に・Notta・リンク集・Apple Music・GOALを青に・上の切り替えをなくす・今日の一冊の表紙・今日の一冊・大事さの色分け・何時間目の札・フォントを端末の画面用に（Windows＝Segoe UI＋Yu Gothic UI）・スマホにも更新ボタン・アイコンはChelseaのエンブレム・追加は受信トレイに固定・時刻は日付の横・追加は受信トレイ・いつもすべて表示・BIZ UDPゴシック・Lucideのアイコン・デザイン Stamford Blue・タスクを差しこむタイムライン・チップ式の編集・試合の読みこみを速く・ライオンのロゴの切り取りを直す・プレミアリーグを画面からESPNへ直接読む・English Premier League とライオンのロゴ） -->
 <style>
 :root{
   --page:#f4f4f5; --card:#fff; --line:#ececee; --soft:#f6f6f7; --hover:#fafafa;
@@ -642,6 +642,34 @@ svg text{font-family:var(--font)}
 .mu iframe{width:100%;border:0;border-radius:12px;overflow:hidden;background:transparent;display:block}
 .mu small{display:block;font-size:11px;color:var(--sub);margin-top:6px;padding:0 6px}
 @media (max-width:700px){ .lke-r{grid-template-columns:1fr 1fr auto auto auto} }
+/* ver2.9：リンクは右上のアイコン（Googleカレンダーの横）。直すのは設定から */
+.hlinks{display:contents}
+.lke-r{grid-template-columns:22px 1fr 1.4fr auto auto auto}
+.lke-r .lki{color:var(--sub);display:grid;place-items:center}
+@media (max-width:700px){ .lke-r{grid-template-columns:22px 1fr 1fr auto auto auto} }
+.lk-list{padding:0 20px 12px;display:grid;gap:6px}
+.lk-list div{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink)}
+.lk-list div svg{color:var(--sub);flex:none}
+.sheet .box{max-height:calc(100vh - 40px);overflow-y:auto}
+.sheet .lk-h{display:flex;justify-content:space-between;align-items:center;padding:14px 20px 8px;border-top:1px solid var(--line);font-size:15px}
+/* ver2.9：試合の行を押すと FotMob の試合のページへ */
+a.frow{color:inherit;text-decoration:none;cursor:pointer}
+a.frow:hover{background:var(--page)}
+a.frow.is-live:hover{background:var(--blue-l)}
+/* ver3.0：リンクのアイコンを選ぶ板・次のChelsea戦から FotMob へ */
+.lke-r .lki{width:28px;height:28px;border-radius:8px;background:var(--page);border:1px solid var(--line);cursor:pointer}
+.lke-r .lki:hover{color:var(--blue);border-color:var(--blue)}
+.lke-r{grid-template-columns:28px 1fr 1.4fr auto auto auto}
+@media (max-width:700px){ .lke-r{grid-template-columns:28px 1fr 1fr auto auto auto} }
+.lk-pal{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--page)}
+.lk-pal-h{font-size:12px;color:var(--sub);margin-bottom:8px}
+.lk-pal-g{display:flex;flex-wrap:wrap;gap:6px}
+.lk-pal-g button{min-width:34px;height:34px;padding:0 8px;border-radius:8px;background:#fff;border:1px solid var(--line);color:var(--ink2);display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:12px;cursor:pointer}
+.lk-pal-g button:hover{border-color:var(--blue);color:var(--blue)}
+.lk-pal-g button.on{border-color:var(--blue);background:var(--blue-l);color:var(--blue);font-weight:700}
+a.sb-fix{color:var(--ink2);text-decoration:none;cursor:pointer;transition:box-shadow .15s}
+a.sb-fix[hidden]{display:none}
+a.sb-fix:hover{box-shadow:0 2px 8px rgba(3,70,148,.18);color:var(--ink)}
 /* ver2.6：日付はマッチデー・プログラム風（日にちを大きく青で） */
 .sb-date.dd{display:flex;align-items:center;gap:18px;margin-top:4px}
 .sb-date.dd #dateBig{font-family:'Segoe UI Variable Display',var(--font);font-size:88px;font-weight:800;line-height:.8;letter-spacing:-.05em;color:var(--blue);text-shadow:0 0 18px rgba(255,255,255,.9);font-variant-numeric:tabular-nums}
@@ -679,7 +707,7 @@ svg text{font-family:var(--font)}
     <div class="sb-id">
       <div class="sb-meta"><span id="seasonLabel"></span></div>
       <div class="sb-date dd"><span id="dateBig"></span><div class="sb-dst"><span class="m" id="dateEn"></span><span class="j" id="dateW"></span><span class="sb-time" id="clockTime"></span></div></div>
-      <div class="sb-fix" id="fixPill" hidden></div>
+      <a class="sb-fix" id="fixPill" target="_blank" rel="noopener" hidden></a>
     </div>
     <div class="sb-right">
       <div class="sb-row sm">
@@ -687,6 +715,7 @@ svg text{font-family:var(--font)}
           <button data-t="today" class="on">概要</button><button data-t="lesson">時間割</button><button data-t="task">タスク</button><button data-t="plan">予定</button>
         </nav>
         <a class="ib" href="https://calendar.google.com/calendar/r/day" target="_blank" rel="noopener" title="Googleカレンダー" aria-label="Googleカレンダー"><svg class="lc" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /></svg></a>
+        <span class="hlinks" id="hLinks"></span>
         <button class="ib" id="refreshBtn" title="最新にする" aria-label="最新にする"><svg class="lc" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></svg></button>
         <button class="ib" id="settingsBtn" title="設定" aria-label="設定"><svg class="lc" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" /></svg></button>
       </div>
@@ -735,6 +764,10 @@ svg text{font-family:var(--font)}
         <div class="sb-h"><h3>今日の一冊</h3><span class="r">SY Book Notes</span></div>
         <div id="book"></div>
       </section>
+      <section class="card" data-v="today plan task">
+        <div class="sb-h"><h3>Apple Music</h3><button class="pill g sm" id="muEdit">変える</button></div>
+        <div id="music"></div>
+      </section>
       <section class="card" data-v="today plan">
         <div class="sb-h"><h3>Premier League</h3><span class="r" id="fLive"></span></div>
         <div class="nav" style="padding-top:0"><button class="ar" id="fPrev" aria-label="前の試合日">‹</button><b id="fDate"></b><button class="ar" id="fNext" aria-label="次の試合日">›</button></div>
@@ -744,19 +777,11 @@ svg text{font-family:var(--font)}
         <div class="sb-h"><h3>Coming up</h3><button class="pill g sm" id="addEvent">＋ 予定</button></div>
         <div id="upcoming"></div>
       </section>
-      <section class="card" data-v="today plan task">
-        <div class="sb-h"><h3>Links</h3><button class="pill g sm" id="lkEdit">直す</button></div>
-        <div id="links"></div>
-      </section>
-      <section class="card" data-v="today plan task">
-        <div class="sb-h"><h3>Apple Music</h3><button class="pill g sm" id="muEdit">変える</button></div>
-        <div id="music"></div>
-      </section>
 
     </div>
   </div>
 
-  <footer>SY Matchday ver2.7 ・ <span id="status"></span></footer>
+  <footer>SY Matchday ver3.0 ・ <span id="status"></span></footer>
 </div>
 
 <nav class="tabbar" id="tabbar"><!-- アイコン：Lucide v1.88.0（ISC） -->
@@ -800,6 +825,8 @@ svg text{font-family:var(--font)}
     <label>背景の写真 <button class="pill g" type="button" onclick="document.getElementById('fHero').click()">選ぶ</button></label>
     <input type="file" id="fHero" accept="image/*">
     <input type="file" id="fCrest" accept="image/*" hidden>
+    <div class="lk-h">リンク（右上のアイコン）<button class="pill g sm" type="button" id="lkEdit">直す</button></div>
+    <div id="links"></div>
     <label style="gap:12px">この端末では合言葉を覚えない<input type="checkbox" id="noRem" style="width:20px;height:20px;accent-color:#00985f"></label>
     <p style="padding-top:0">職場のPCなど、ほかの人も使う端末ではオンにしてください。ブラウザを閉じると、合言葉と読んだデータが消えます。</p>
     <div class="foot">
@@ -813,6 +840,9 @@ svg text{font-family:var(--font)}
 <script>
 /* =========================================================
    SY Matchday ver1.5
+   ・ver3.0：次のChelsea戦の札を押すと FotMob の試合のページを開く。リンクのアイコンを選べる（設定→直す→左のアイコン。「自動」はURLから選ぶ）。アイコンは Lucide v1.88.0 の形
+   ・ver2.9：リンク集をカードから右上のアイコン（Lucide、Googleカレンダーの横）に。リンクを直すのは設定から。プレミアリーグの試合を押すと FotMob の試合のページを開く（中継が FotMob の日程のページから読む）
+   ・ver2.8：Apple Music のカードを、今日の一冊のすぐ下に動かす
    ・ver2.7：上の時計を秒まで出す（時計だけ1秒ごとに書きかえる）
    ・ver2.6：日付の見せ方を「マッチデー・プログラム風」に（日にちを大きく青で、月と曜日を英語、日本語の日付、時刻）
    ・ver2.5：授業ごとの「Notta」リンク（Notionの Notta 列）と、授業中の「Nottaで録音」ボタン。リンク集・Apple Music のカード（全部の端末で同じ）。GOAL を青に。上の切り替え（概要・時間割など）をなくす
@@ -1082,22 +1112,59 @@ async function savePrefs(part,okMsg){
   try{ const j=await api('prefsSave',part); DATA.prefs=j.prefs; saveCache(); toast(okMsg,'OK'); return true; }
   catch(e){ toast('保存できませんでした：'+e.message,'エラー'); return false; }
 }
+// ver3.0：リンクのアイコン（Lucide v1.88.0・ISC）。選ばないときは、URLから自動で選ぶ
+const LK_IC={
+  'link':'<path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13"/><path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11"/><path d="m9 15 6-6"/>',
+  'globe':'<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
+  'house':'<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  'star':'<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/>',
+  'notebook-pen':'<path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/>',
+  'list-checks':'<path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/>',
+  'clipboard-list':'<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/>',
+  'file-text':'<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+  'table':'<path d="M12 3v18"/><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/>',
+  'presentation':'<path d="M2 3h20"/><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3"/><path d="m7 21 5-5 5 5"/>',
+  'folder':'<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
+  'book-open':'<path d="M12 5v16"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/>',
+  'mic':'<path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/>',
+  'mail':'<path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/>',
+  'video':'<path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/>',
+  'music':'<path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19"/><circle cx="18" cy="16" r="3"/><circle cx="6" cy="19" r="3"/>',
+  'graduation-cap':'<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>'
+};
+function lkAuto(u){ u=String(u||'').toLowerCase(); return /notion\.(so|site)/.test(u)?'notebook-pen':/ticktick\.com/.test(u)?'list-checks':/book-notes/.test(u)?'book-open':/notta\.ai/.test(u)?'mic':/docs\.google\.com\/document/.test(u)?'file-text':/docs\.google\.com\/spreadsheets/.test(u)?'table':/docs\.google\.com\/presentation/.test(u)?'presentation':/drive\.google\.com/.test(u)?'folder':/mail\.google\.com|outlook\./.test(u)?'mail':/youtube\.com|youtu\.be/.test(u)?'video':/music\.apple\.com|spotify\.com/.test(u)?'music':'link'; }
+function lkKind(l){ return (l&&l.i&&LK_IC[l.i])?l.i:lkAuto(l&&l.u); }
+function lkSvg(l,s){ return `<svg class="lc" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="${s||18}" height="${s||18}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${LK_IC[lkKind(l)]}</svg>`; }
+const isCalLink=u=>/calendar\.google\.com/i.test(String(u||''));   // 右上にもうあるので、アイコンは出さない
 function renderLinks(){
-  if(lkEditing) return;
   const L=prefs().links||[];
-  $('links').innerHTML=L.length?`<div class="lk">${L.map(l=>`<a href="${esc(safeUrl(l.u)||'#')}" target="_blank" rel="noopener">${esc(l.t)}<span>↗</span></a>`).join('')}</div>`:`<div class="lk-empty">「直す」から、よく使うリンクを足せます。</div>`;
+  $('hLinks').innerHTML=L.filter(l=>safeUrl(l.u)&&!isCalLink(l.u)).map(l=>`<a class="ib" href="${esc(safeUrl(l.u))}" target="_blank" rel="noopener" title="${esc(l.t)}" aria-label="${esc(l.t)}">${lkSvg(l)}</a>`).join('');
+  if(lkEditing) return;
+  $('links').innerHTML=L.length?`<div class="lk-list">${L.map(l=>`<div>${lkSvg(l,16)}${esc(l.t)}${isCalLink(l.u)?'<small style="color:var(--sub)">（右上のカレンダーのボタン）</small>':''}</div>`).join('')}</div>`:`<div class="lk-empty">「直す」から、よく使うリンクを足せます。足したリンクは、右上にアイコンで出ます。</div>`;
 }
 function drawLinkEditor(){
-  $('links').innerHTML=`<div class="lke">${lkDraft.map((l,i)=>`<div class="lke-r" data-i="${i}"><input class="lkt" value="${esc(l.t)}" placeholder="名前" aria-label="名前"><input class="lku" value="${esc(l.u)}" placeholder="https://…" aria-label="URL" inputmode="url"><button data-mv="-1" aria-label="上へ">↑</button><button data-mv="1" aria-label="下へ">↓</button><button data-del aria-label="消す">✕</button></div>`).join('')}
+  $('links').innerHTML=`<div class="lke">${lkDraft.map((l,i)=>`<div class="lke-r" data-i="${i}" data-ic="${esc(l.i||'')}"><button class="lki" data-icbtn title="アイコンを選ぶ" aria-label="アイコンを選ぶ">${lkSvg(l,16)}</button><input class="lkt" value="${esc(l.t)}" placeholder="名前" aria-label="名前"><input class="lku" value="${esc(l.u)}" placeholder="https://…" aria-label="URL" inputmode="url"><button data-mv="-1" aria-label="上へ">↑</button><button data-mv="1" aria-label="下へ">↓</button><button data-del aria-label="消す">✕</button></div>${i===lkPal?lkPalette(l,i):''}`).join('')}
     <div class="lke-b"><button class="pill g sm" id="lkAdd">＋ リンクを足す</button><span style="flex:1"></span><button class="pill g sm" id="lkCancel">やめる</button><button class="pill sm k" id="lkSave">保存</button></div></div>`;
 }
-function readLinkEditor(){ lkDraft=[...document.querySelectorAll('.lke-r')].map(r=>({t:r.querySelector('.lkt').value.trim(),u:r.querySelector('.lku').value.trim()})); }
-$('lkEdit').onclick=()=>{ if(lkEditing) return; lkEditing=true; lkDraft=(prefs().links||[]).map(l=>({...l})); drawLinkEditor(); };
+// ver3.0：アイコンを選ぶ板（「自動」＝URLから選ぶ）
+let lkPal=-1;
+function lkPalette(l,i){
+  const auto=lkAuto(l.u);
+  return `<div class="lk-pal" data-i="${i}"><div class="lk-pal-h">アイコンを選ぶ</div><div class="lk-pal-g">
+    <button data-pick="" class="${!l.i?'on':''}" title="自動（URLから選ぶ）"><svg class="lc" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${LK_IC[auto]}</svg><span>自動</span></button>
+    ${Object.keys(LK_IC).map(k=>`<button data-pick="${k}" class="${l.i===k?'on':''}" title="${k}" aria-label="${k}"><svg class="lc" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${LK_IC[k]}</svg></button>`).join('')}
+  </div></div>`;
+}
+function readLinkEditor(){ lkDraft=[...document.querySelectorAll('.lke-r')].map(r=>{ const o={t:r.querySelector('.lkt').value.trim(),u:r.querySelector('.lku').value.trim()}; if(r.dataset.ic) o.i=r.dataset.ic; return o; }); }
+$('lkEdit').onclick=()=>{ if(lkEditing) return; lkEditing=true; lkPal=-1; lkDraft=(prefs().links||[]).map(l=>({...l})); drawLinkEditor(); };
 $('links').addEventListener('click',async e=>{
   if(!lkEditing) return;
   const b=e.target.closest('button'); if(!b) return;
   readLinkEditor();
-  const r=b.closest('.lke-r'), i=r?+r.dataset.i:-1;
+  const r=b.closest('.lke-r,.lk-pal'), i=r?+r.dataset.i:-1;
+  if(b.hasAttribute('data-icbtn')){ lkPal=lkPal===i?-1:i; drawLinkEditor(); return; }
+  if(b.dataset.pick!==undefined){ if(b.dataset.pick) lkDraft[i].i=b.dataset.pick; else delete lkDraft[i].i; lkPal=-1; drawLinkEditor(); return; }
+  lkPal=-1;
   if(b.id==='lkAdd'){ lkDraft.push({t:'',u:''}); drawLinkEditor(); const all=document.querySelectorAll('.lke-r .lkt'); all[all.length-1].focus(); return; }
   if(b.id==='lkCancel'){ lkEditing=false; renderLinks(); return; }
   if(b.hasAttribute('data-del')){ lkDraft.splice(i,1); drawLinkEditor(); return; }
@@ -1158,6 +1225,7 @@ function renderFixture(now){
   const d=new Date(g.date+'T00:00:00'), sd=`${d.getMonth()+1}/${d.getDate()}(${W[d.getDay()]})`, tm=String(g.time||'').replace(/^0/,'');
   if(g.state==='in') el.innerHTML=`<span class="tx">Chelsea <b>試合中 ${esc(g.score||'')}</b> ${esc(g.detail||'')} · ${home?'vs':'@'} ${esc(vs)}</span>`;
   else { const k=daysUntil(g.date,now); el.innerHTML=`<span class="tx"><span class="ll">次のChelsea戦</span><span class="ls2">次戦</span> <b>${sd} ${esc(tm)}</b> ${home?'vs':'@'} ${esc(vs)} · ${k<=0?'今日':k===1?'明日':'あと'+k+'日'}</span>`; }
+  el.href=fotmobUrl(g); el.title=`FotMob で ${g.home} 対 ${g.away} を開く`;
   el.hidden=false;
 }
 
@@ -1318,6 +1386,17 @@ function logoHtml(url,name){
   const ini=(name||'?').split(/\s+/).map(w=>w[0]).join('').slice(0,3).toUpperCase();
   return url ? `<img class="logo" src="${esc(url)}" alt="" loading="lazy" onerror="this.outerHTML='<span class=&quot;logo ini&quot;>${esc(ini)}</span>'">` : `<span class="logo ini">${esc(ini)}</span>`;
 }
+// ver2.9：FotMob の試合のページ。中継が FotMob から読んだリンクと、キックオフの時刻・チーム名で合わせる。見つからないときはプレミアリーグの日程のページ
+const FOTMOB_LEAGUE='https://www.fotmob.com/leagues/47/fixtures/premier-league';
+const fmKey=n=>String(n||'').toLowerCase().replace(/\b(afc|fc)\b/g,'').replace(/[^a-z]/g,'').slice(0,8);
+function fotmobUrl(g){
+  const L=(DATA&&DATA.fotmob)||[];
+  const t=Date.parse(g.date+'T'+g.time+':00+09:00'), h=fmKey(g.home), a=fmKey(g.away);
+  const near=L.filter(x=>Math.abs(x.t-t)<=3*3600e3);
+  const hit=near.find(x=>{ const xh=fmKey(x.h), xa=fmKey(x.a); return (xh===h&&xa===a)||(xh===a&&xa===h); })
+    || near.find(x=>Math.abs(x.t-t)<=20*60e3&&[fmKey(x.h),fmKey(x.a)].some(k=>k===h||k===a));
+  return (hit&&safeUrl(hit.u))||FOTMOB_LEAGUE;
+}
 function renderFootball(now){
   const all=footballList();
   const days=[...new Set(all.map(g=>g.date))].sort();
@@ -1344,7 +1423,7 @@ function renderFootball(now){
       sc=`<span class="fsc ${cls}">${hs} - ${as}<span class="fft">${sub}</span></span>`;
     }
     const fav=n=>FOLLOW.includes(n)?'fav':'';
-    return `<div class="frow ${g.state==='in'?'is-live':''}"><span class="h ${fav(g.home)}" title="${esc(g.home)}">${esc(g.homeShort||g.home)}</span>${logoHtml(g.homeBadge,g.home)}${sc}${logoHtml(g.awayBadge,g.away)}<span class="a ${fav(g.away)}" title="${esc(g.away)}">${esc(g.awayShort||g.away)}</span></div>`;
+    return `<a class="frow ${g.state==='in'?'is-live':''}" href="${esc(fotmobUrl(g))}" target="_blank" rel="noopener" title="FotMob で ${esc(g.home)} 対 ${esc(g.away)} を開く"><span class="h ${fav(g.home)}">${esc(g.homeShort||g.home)}</span>${logoHtml(g.homeBadge,g.home)}${sc}${logoHtml(g.awayBadge,g.away)}<span class="a ${fav(g.away)}">${esc(g.awayShort||g.away)}</span></a>`;
   }).join('');
   if(!FB && DATA && DATA.footballSource==='calendar') $('football').innerHTML+='<div class="note">ESPNを読めなかったので、Googleカレンダー（5クラブ）の日程を出しています。</div>';
   liveWatch(liveN>0);
