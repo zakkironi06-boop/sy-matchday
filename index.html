@@ -693,6 +693,28 @@ a.sb-fix:hover{box-shadow:0 2px 8px rgba(3,70,148,.18);color:var(--ink)}
   .sb-dst .sb-time{font-size:13px;padding-left:0}
 }
 .sb-dst .sb-time{font-variant-numeric:tabular-nums}
+/* ver3.2：クラス別の進度 */
+.pg{padding:2px 24px 18px}
+.pg-u{padding:10px 0;border-top:1px solid var(--line)}
+.pg-u:first-child{border-top:0}
+.pg-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.pg-h b{font-size:15px}
+.pg-h span{font-size:12px;color:var(--sub);text-align:right}
+.pg-h span.late{color:#c2410c;font-weight:700}
+.pg-cs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pg-c{display:grid;justify-items:center;min-width:64px;padding:6px 10px 5px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit;color:inherit}
+.pg-c b{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.pg-c small{font-size:11px;color:var(--sub)}
+.pg-c:hover{background:var(--hover)}
+.pg-c.late{border-color:#fdba74;background:#fff7ed}.pg-c.late b{color:#c2410c}
+.pg-c.on{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.pg-d{margin-top:10px;background:var(--soft);border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.6}
+.pg-d .k{display:block;font-size:11px;color:var(--sub);font-weight:700;letter-spacing:.08em;margin-top:6px}
+.pg-d .k:first-child{margin-top:0}
+.pg-d .memo{white-space:pre-wrap;color:var(--ink2)}
+.pg-d a{display:inline-block;margin-top:8px;color:var(--blue);font-weight:700;text-decoration:none}
+.pg-e{padding:4px 0 6px;font-size:13px;color:var(--sub);line-height:1.6}
+@media (max-width:700px){ .pg{padding:2px 16px 16px} }
 </style>
 </head>
 <body data-view="today">
@@ -763,6 +785,10 @@ a.sb-fix:hover{box-shadow:0 2px 8px rgba(3,70,148,.18);color:var(--ink)}
     </div>
 
     <div class="colR">
+      <section class="card" data-v="today lesson" id="progCard">
+        <div class="sb-h"><h3>Progress</h3><span class="r" id="progSub">国語・クラス別の進度</span></div>
+        <div class="pg" id="progress"></div>
+      </section>
       <section class="card" data-v="today plan task">
         <div class="sb-h"><h3>Countdown</h3></div>
         <div class="sb-cd" id="countdowns"></div>
@@ -788,7 +814,7 @@ a.sb-fix:hover{box-shadow:0 2px 8px rgba(3,70,148,.18);color:var(--ink)}
     </div>
   </div>
 
-  <footer>SY Matchday ver3.1 ・ <span id="status"></span></footer>
+  <footer>SY Matchday ver3.2 ・ <span id="status"></span></footer>
 </div>
 
 <nav class="tabbar" id="tabbar"><!-- アイコン：Lucide v1.88.0（ISC） -->
@@ -847,6 +873,7 @@ a.sb-fix:hover{box-shadow:0 2px 8px rgba(3,70,148,.18);color:var(--ink)}
 <script>
 /* =========================================================
    SY Matchday ver1.5
+   ・ver3.2：右の列のいちばん上に「Progress」（国語のクラス別の進度）。授業の名前「【3-1】故郷4」から単元と何時間目かを読む。クラスを押すと前回のメモと次の授業
    ・ver3.1：スマホの下のバー（今日・時間割・タスク・予定・設定）をなくす。スマホでも右上に設定の歯車を出す
    ・ver3.0：次のChelsea戦の札を押すと FotMob の試合のページを開く。リンクのアイコンを選べる（設定→直す→左のアイコン。「自動」はURLから選ぶ）。アイコンは Lucide v1.88.0 の形
    ・ver2.9：リンク集をカードから右上のアイコン（Lucide、Googleカレンダーの横）に。リンクを直すのは設定から。プレミアリーグの試合を押すと FotMob の試合のページを開く（中継が FotMob の日程のページから読む）
@@ -951,6 +978,16 @@ function demoData(){
       {id:'d6',date:dstr(0),period:'6',cls:'3年1組',subject:'学活',name:'受験に向けた面接練習',memo:'2人1組で質問カードを使う',kanji:false,slide:'',url:''},
       {id:'d7',date:dstr(1),period:'2',cls:'3-1',subject:'国語',name:'故郷 第5時',memo:'',kanji:false,slide:'',url:''}
     ],
+    progress:{ok:true,subject:'国語',list:[
+      ...[['3-1',-13],['3-2',-12],['3-3',-13]].flatMap(([c,o])=>[1,2,3].filter(n=>!(c==='3-3'&&n===3)).map(n=>({id:`pk${c}${n}`,date:dstr(o+n),period:'2',cls:c,name:`【${c}】書きぞめ${n}`,memo:n===2?'清書。名前の位置を確かめる。':'',url:''}))),
+      {id:'pf11',date:dstr(-6),period:'4',cls:'3-1',name:'【3-1】故郷1',memo:'登場人物の整理。',url:''},
+      {id:'pf12',date:dstr(-4),period:'2',cls:'3-1',name:'【3-1】故郷2',memo:'',url:''},
+      {id:'pf13',date:dstr(-1),period:'3',cls:'3-1',name:'【3-1】故郷3',memo:'「私」の心情の変化を表にまとめた。\n次回は閏土との再会の場面から。',url:''},
+      {id:'pf21',date:dstr(-5),period:'3',cls:'3-2',name:'【3-2】故郷1',memo:'',url:''},
+      {id:'pf22',date:dstr(-2),period:'5',cls:'3-2',name:'【3-2】故郷2',memo:'',url:''},
+      {id:'pf31',date:dstr(-6),period:'1',cls:'3-3',name:'【3-3】故郷1',memo:'',url:''},
+      {id:'pf32',date:dstr(-3),period:'1',cls:'3-3',name:'【3-3】故郷2',memo:'',url:''}
+    ]},
     units:{ok:true,list:[{id:'u1',name:'故郷',grades:['3年生'],subject:'国語'},{id:'u2',name:'挨拶―原爆の写真によせて',grades:['3年生'],subject:'国語'},{id:'u3',name:'俳句の可能性',grades:['3年生'],subject:'国語'},{id:'u4',name:'走れメロス',grades:['2年生'],subject:'国語'},{id:'u5',name:'進路について考えよう',grades:['3年生'],subject:'学活'}]},
     events:[
       {id:'e1',date:dstr(0),allDay:true,title:'北辰テスト（第7回）',cal:'校務関係',color:'#7986cb',work:true,editable:true},
@@ -1108,6 +1145,7 @@ function render(){
   renderBook();
   renderLinks();
   renderMusic();
+  renderProgress(now);
 }
 // 画面の設定（ver2.5）：リンク集・Apple Music。中継に覚えさせて、全部の端末で同じにする
 const DEFAULT_LINKS=[{t:'授業ログ（Notion）',u:'https://www.notion.so/5fa3994a6b984181b7a63140eab8918e'},{t:'TickTick',u:'https://ticktick.com/webapp/'},{t:'SY Book Notes',u:'https://zakkironi06-boop.github.io/sy-book-notes/'},{t:'Googleカレンダー',u:'https://calendar.google.com/calendar/r'},{t:NOTTA_NAME,u:NOTTA_APP}];
@@ -1336,6 +1374,83 @@ function renderTimeline(now){
   const fb=$('foldBtn'); if(fb) fb.onclick=()=>{ showPast=!showPast; renderTimeline(nowDate()); };
 }
 // 単元の名前（授業についている単元のつながりから）
+// ---------- クラス別の進度（ver3.2） ----------
+// 授業の名前「【3-1】故郷4」「故郷 第4時」「書きぞめ4（競書会）」から、単元と何時間目かを読む（数字のないものは数えない）
+let PG_OPEN='';
+function progParse(l){
+  const name=String(l.name||'').replace(/^\s*【[^】]*】\s*/,'').trim();
+  const m=name.match(/^(.+?)\s*第?\s*([0-9０-９]+)\s*時?(?=$|[・→（(\s　,、])/);
+  if(!m) return null;
+  const n=parseInt(m[2].replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)),10);
+  const U=(DATA&&DATA.units&&DATA.units.list)||[];
+  const rel=(l.units||[]).map(id=>(U.find(u=>u.id===id)||{}).name).filter(Boolean)[0];
+  const unit=(rel||m[1]).trim();
+  return unit&&n>0&&n<100?{unit,n}:null;
+}
+function progEnd(l){ // 授業が終わる時刻（分）。わからないときは 15:45
+  const s=SLOTS.find(x=>x.key===String(l.period)); if(s) return toMin(s.end);
+  return l.time?toMin(l.time)+50:toMin('15:45');
+}
+function progData(now){
+  const P=(DATA&&DATA.progress)||null, subj=(P&&P.subject)||'国語';
+  const byId={};
+  ((P&&P.list)||[]).forEach(l=>{byId[l.id]=l;});
+  ((DATA&&DATA.lessons)||[]).forEach(l=>{ if(l.subject===subj) byId[l.id]=l; }); // 画面で直した授業を先に使う
+  const today=ymd(now), nm=now.getHours()*60+now.getMinutes(), U={};
+  Object.values(byId).forEach(l=>{
+    if(!l.cls||!l.date) return;
+    const q=progParse(l); if(!q) return;
+    const done=l.date<today||(l.date===today&&nm>=progEnd(l));
+    const u=U[q.unit]||(U[q.unit]={unit:q.unit,cls:{},last:''});
+    const c=u.cls[l.cls]||(u.cls[l.cls]={done:[],next:[]});
+    const it=Object.assign({},l,{n:q.n,key:l.date+' '+String(l.period||'9')+(l.time||'')});
+    (done?c.done:c.next).push(it);
+    if(it.date>u.last) u.last=it.date;
+  });
+  const units=Object.values(U).map(u=>{
+    Object.values(u.cls).forEach(c=>{ c.done.sort((a,b)=>a.key<b.key?-1:1); c.next.sort((a,b)=>a.key<b.key?-1:1);
+      c.prev=c.done[c.done.length-1]||null; c.n=c.prev?Math.max(...c.done.map(x=>x.n)):0; c.nx=c.next[0]||null; });
+    u.max=Math.max(0,...Object.values(u.cls).map(c=>c.n));
+    u.lastDone=Math.max(0,...Object.values(u.cls).filter(c=>c.prev).map(c=>Date.parse(c.prev.date)));
+    return u;
+  }).filter(u=>u.max>0||Object.values(u.cls).some(c=>c.nx));
+  // 最近教えた単元（終わった授業が新しい順。まだ始まっていない単元はうしろ）を3つまで
+  units.sort((a,b)=>(b.lastDone-a.lastDone)||(a.last<b.last?-1:1));
+  return {subj,units:units.slice(0,3),ok:!P||P.ok!==false,err:P&&P.error};
+}
+const clsSort=(a,b)=>a.localeCompare(b,'ja',{numeric:true});
+function renderProgress(now){
+  const box=$('progress'); if(!box) return;
+  const D=progData(now);
+  $('progSub').textContent=`${D.subj}・クラス別の進度`;
+  if(!D.units.length){
+    box.innerHTML=`<div class="pg-e">${D.ok?'まだ数えられる授業がありません。Notion の授業の名前を「【3-1】故郷4」のように、単元名と数字で書くと、ここにクラスごとの進み具合が出ます。':esc(D.err||'進度を読めませんでした')+'。しばらくしてから右上の ↻ を押してください。'}</div>`;
+    return;
+  }
+  box.innerHTML=D.units.map(u=>{
+    const cs=Object.keys(u.cls).sort(clsSort);
+    const late=cs.filter(k=>u.cls[k].n<u.max);
+    const msg=late.length?late.map(k=>`${esc(k)} が${u.max-u.cls[k].n}時間おくれ`).join('・'):(cs.length>1?'そろっています':'');
+    const chips=cs.map(k=>{ const c=u.cls[k], key=u.unit+'|'+k;
+      return `<button type="button" class="pg-c ${c.n<u.max?'late':''} ${PG_OPEN===key?'on':''}" data-pg="${esc(key)}" title="${esc(k)} の前回と次の授業を見る"><b>${c.n||'—'}</b><small>${esc(k)}</small></button>`; }).join('');
+    let det='';
+    const ok=PG_OPEN.split('|'), oc=ok[0]===u.unit&&u.cls[ok[1]];
+    if(oc){
+      const c=u.cls[ok[1]], when=l=>`${mdS(l.date)} ${l.period?l.period+'限':(l.time||'')}`;
+      const memo=(c.prev&&c.prev.memo||'').split('\n').filter(x=>x.trim()).slice(0,4).join('\n');
+      det=`<div class="pg-d">
+        <span class="k">前回</span>${c.prev?`${esc(when(c.prev))}　${esc(c.prev.name)}${memo?`<div class="memo">${esc(memo)}</div>`:'<div class="memo" style="color:var(--sub)">授業メモはまだありません</div>'}`:'まだ終わった授業がありません'}
+        <span class="k">次</span>${c.nx?`${esc(when(c.nx))}　${esc(c.nx.name)}`:'予定の授業はまだ入っていません'}
+        ${c.prev&&safeUrl(c.prev.url)?`<br><a href="${esc(safeUrl(c.prev.url))}" target="_blank" rel="noopener">前回の授業を Notion で開く ›</a>`:''}
+      </div>`;
+    }
+    return `<div class="pg-u"><div class="pg-h"><b>${esc(u.unit)}</b><span class="${late.length?'late':''}">${msg}</span></div><div class="pg-cs">${chips}</div>${det}</div>`;
+  }).join('');
+}
+$('progress').addEventListener('click',e=>{
+  const b=e.target.closest('[data-pg]'); if(!b) return;
+  PG_OPEN=PG_OPEN===b.dataset.pg?'':b.dataset.pg; renderProgress(nowDate());
+});
 function unitNames(l){ const U=(DATA&&DATA.units&&DATA.units.list)||[]; return (l.units||[]).map(id=>(U.find(u=>u.id===id)||{}).name).filter(Boolean).join('・'); }
 
 // ③ Tasks：色は使わない。期限切れだけ赤い文字
