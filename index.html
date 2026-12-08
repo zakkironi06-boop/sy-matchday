@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="icon" type="image/png" href="favicon.png?v=2">
 <title>SY Matchday</title>
-<!-- SY Matchday ver3.5（Progress のカードをなくす・Apple Music をやめて YouTube の埋めこみ（3つまで）に・右の列を Countdown → Today's Book → Progress の順に・今日の一冊を英語表記に・短縮日課・授業時間の変更をその日だけ・スマホの下のバーをなくす・次のChelsea戦からFotMobへ・リンクのアイコンを選べる・リンクを右上のアイコンに・試合からFotMobへ・Apple Musicを今日の一冊の下に・時計に秒・日付をマッチデー・プログラム風に・Notta・リンク集・Apple Music・GOALを青に・上の切り替えをなくす・今日の一冊の表紙・今日の一冊・大事さの色分け・何時間目の札・フォントを端末の画面用に（Windows＝Segoe UI＋Yu Gothic UI）・スマホにも更新ボタン・アイコンはChelseaのエンブレム・追加は受信トレイに固定・時刻は日付の横・追加は受信トレイ・いつもすべて表示・BIZ UDPゴシック・Lucideのアイコン・デザイン Stamford Blue・タスクを差しこむタイムライン・チップ式の編集・試合の読みこみを速く・ライオンのロゴの切り取りを直す・プレミアリーグを画面からESPNへ直接読む・English Premier League とライオンのロゴ） -->
+<!-- SY Matchday ver3.6（リンクを Countdown の上の「Links」カード（タイル）に・右上は「最新にする」と「設定」だけ・Progress のカードをなくす・Apple Music をやめて YouTube の埋めこみ（3つまで）に・右の列を Countdown → Today's Book → Progress の順に・今日の一冊を英語表記に・短縮日課・授業時間の変更をその日だけ・スマホの下のバーをなくす・次のChelsea戦からFotMobへ・リンクのアイコンを選べる・リンクを右上のアイコンに・試合からFotMobへ・Apple Musicを今日の一冊の下に・時計に秒・日付をマッチデー・プログラム風に・Notta・リンク集・Apple Music・GOALを青に・上の切り替えをなくす・今日の一冊の表紙・今日の一冊・大事さの色分け・何時間目の札・フォントを端末の画面用に（Windows＝Segoe UI＋Yu Gothic UI）・スマホにも更新ボタン・アイコンはChelseaのエンブレム・追加は受信トレイに固定・時刻は日付の横・追加は受信トレイ・いつもすべて表示・BIZ UDPゴシック・Lucideのアイコン・デザイン Stamford Blue・タスクを差しこむタイムライン・チップ式の編集・試合の読みこみを速く・ライオンのロゴの切り取りを直す・プレミアリーグを画面からESPNへ直接読む・English Premier League とライオンのロゴ） -->
 <style>
 :root{
   --page:#f4f4f5; --card:#fff; --line:#ececee; --soft:#f6f6f7; --hover:#fafafa;
@@ -723,6 +723,17 @@ a.sb-fix:hover{box-shadow:0 2px 8px rgba(3,70,148,.18);color:var(--ink)}
 .pg-d a{display:inline-block;margin-top:8px;color:var(--blue);font-weight:700;text-decoration:none}
 .pg-e{padding:4px 0 6px;font-size:13px;color:var(--sub);line-height:1.6}
 @media (max-width:700px){ .pg{padding:2px 16px 16px} }
+/* ver3.6：Links カード（タイル） */
+.lk-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:14px 6px;padding:6px 20px 20px}
+.lk-t{display:grid;justify-items:center;align-content:start;gap:6px;text-decoration:none;color:var(--ink2);background:none;border:0;padding:0;cursor:pointer;font:inherit;min-width:0}
+.lk-t .ic{width:50px;height:50px;border-radius:15px;background:var(--blue-l);color:var(--blue);display:grid;place-items:center;transition:background .15s,color .15s}
+.lk-t:hover .ic{background:var(--blue);color:#fff}
+.lk-t .nm{font-size:12px;line-height:1.35;text-align:center;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.lk-t.add .ic{background:none;border:1.5px dashed #cfd3da;color:var(--sub)}
+.lk-t.add .nm{color:var(--sub)}
+.lk-t.add:hover .ic{border-color:var(--blue);color:var(--blue);background:none}
+#linkCard .lk-empty{padding:0 20px 18px}
+@media (max-width:700px){ .lk-tiles{padding:6px 16px 16px} #linkCard .lke{padding:2px 16px 16px} #linkCard .lk-empty{padding:0 16px 16px} }
 </style>
 </head>
 <body data-view="today">
@@ -751,8 +762,6 @@ a.sb-fix:hover{box-shadow:0 2px 8px rgba(3,70,148,.18);color:var(--ink)}
         <nav class="sb-tabs" id="tabs">
           <button data-t="today" class="on">概要</button><button data-t="lesson">時間割</button><button data-t="task">タスク</button><button data-t="plan">予定</button>
         </nav>
-        <a class="ib" href="https://calendar.google.com/calendar/r/day" target="_blank" rel="noopener" title="Googleカレンダー" aria-label="Googleカレンダー"><svg class="lc" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /></svg></a>
-        <span class="hlinks" id="hLinks"></span>
         <button class="ib" id="refreshBtn" title="最新にする" aria-label="最新にする"><svg class="lc" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></svg></button>
         <button class="ib" id="settingsBtn" title="設定" aria-label="設定"><svg class="lc" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" /></svg></button>
       </div>
@@ -793,6 +802,10 @@ a.sb-fix:hover{box-shadow:0 2px 8px rgba(3,70,148,.18);color:var(--ink)}
     </div>
 
     <div class="colR">
+      <section class="card" data-v="today plan task" id="linkCard">
+        <div class="sb-h"><h3>Links</h3><button class="pill g sm" type="button" id="lkEdit">直す</button></div>
+        <div id="links"></div>
+      </section>
       <section class="card" data-v="today plan task">
         <div class="sb-h"><h3>Countdown</h3></div>
         <div class="sb-cd" id="countdowns"></div>
@@ -818,7 +831,7 @@ a.sb-fix:hover{box-shadow:0 2px 8px rgba(3,70,148,.18);color:var(--ink)}
     </div>
   </div>
 
-  <footer>SY Matchday ver3.5 ・ <span id="status"></span></footer>
+  <footer>SY Matchday ver3.6 ・ <span id="status"></span></footer>
 </div>
 
 <nav class="tabbar" id="tabbar"><!-- アイコン：Lucide v1.88.0（ISC） -->
@@ -862,8 +875,6 @@ a.sb-fix:hover{box-shadow:0 2px 8px rgba(3,70,148,.18);color:var(--ink)}
     <label>背景の写真 <button class="pill g" type="button" onclick="document.getElementById('fHero').click()">選ぶ</button></label>
     <input type="file" id="fHero" accept="image/*">
     <input type="file" id="fCrest" accept="image/*" hidden>
-    <div class="lk-h">リンク（右上のアイコン）<button class="pill g sm" type="button" id="lkEdit">直す</button></div>
-    <div id="links"></div>
     <label style="gap:12px">この端末では合言葉を覚えない<input type="checkbox" id="noRem" style="width:20px;height:20px;accent-color:#00985f"></label>
     <p style="padding-top:0">職場のPCなど、ほかの人も使う端末ではオンにしてください。ブラウザを閉じると、合言葉と読んだデータが消えます。</p>
     <div class="foot">
@@ -877,6 +888,7 @@ a.sb-fix:hover{box-shadow:0 2px 8px rgba(3,70,148,.18);color:var(--ink)}
 <script>
 /* =========================================================
    SY Matchday ver1.5
+   ・ver3.6：リンクを右上のアイコンから、Countdown の上の「Links」カード（タイル）に移す。直すのもカードの中で。右上は「最新にする」と「設定」だけ
    ・ver3.2：右の列のいちばん上に「Progress」（国語のクラス別の進度）。授業の名前「【3-1】故郷4」から単元と何時間目かを読む。クラスを押すと前回のメモと次の授業
    ・ver3.1：スマホの下のバー（今日・時間割・タスク・予定・設定）をなくす。スマホでも右上に設定の歯車を出す
    ・ver3.0：次のChelsea戦の札を押すと FotMob の試合のページを開く。リンクのアイコンを選べる（設定→直す→左のアイコン。「自動」はURLから選ぶ）。アイコンは Lucide v1.88.0 の形
@@ -1197,15 +1209,16 @@ const LK_IC={
   'music':'<path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19"/><circle cx="18" cy="16" r="3"/><circle cx="6" cy="19" r="3"/>',
   'graduation-cap':'<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>'
 };
-function lkAuto(u){ u=String(u||'').toLowerCase(); return /notion\.(so|site)/.test(u)?'notebook-pen':/ticktick\.com/.test(u)?'list-checks':/book-notes/.test(u)?'book-open':/notta\.ai/.test(u)?'mic':/docs\.google\.com\/document/.test(u)?'file-text':/docs\.google\.com\/spreadsheets/.test(u)?'table':/docs\.google\.com\/presentation/.test(u)?'presentation':/drive\.google\.com/.test(u)?'folder':/mail\.google\.com|outlook\./.test(u)?'mail':/youtube\.com|youtu\.be/.test(u)?'video':/music\.apple\.com|spotify\.com/.test(u)?'music':'link'; }
+function lkAuto(u){ u=String(u||'').toLowerCase(); return /calendar\.google\.com/.test(u)?'calendar':/notion\.(so|site)/.test(u)?'notebook-pen':/ticktick\.com/.test(u)?'list-checks':/book-notes/.test(u)?'book-open':/notta\.ai/.test(u)?'mic':/docs\.google\.com\/document/.test(u)?'file-text':/docs\.google\.com\/spreadsheets/.test(u)?'table':/docs\.google\.com\/presentation/.test(u)?'presentation':/drive\.google\.com/.test(u)?'folder':/mail\.google\.com|outlook\./.test(u)?'mail':/youtube\.com|youtu\.be/.test(u)?'video':/music\.apple\.com|spotify\.com/.test(u)?'music':'link'; }
 function lkKind(l){ return (l&&l.i&&LK_IC[l.i])?l.i:lkAuto(l&&l.u); }
 function lkSvg(l,s){ return `<svg class="lc" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="${s||18}" height="${s||18}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${LK_IC[lkKind(l)]}</svg>`; }
-const isCalLink=u=>/calendar\.google\.com/i.test(String(u||''));   // 右上にもうあるので、アイコンは出さない
+// ver3.6：Googleカレンダーはカレンダーの形（自動のときだけ。選ぶ板には出さない）
+LK_IC['calendar']='<path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/>';
 function renderLinks(){
   const L=prefs().links||[];
-  $('hLinks').innerHTML=L.filter(l=>safeUrl(l.u)&&!isCalLink(l.u)).map(l=>`<a class="ib" href="${esc(safeUrl(l.u))}" target="_blank" rel="noopener" title="${esc(l.t)}" aria-label="${esc(l.t)}">${lkSvg(l)}</a>`).join('');
   if(lkEditing) return;
-  $('links').innerHTML=L.length?`<div class="lk-list">${L.map(l=>`<div>${lkSvg(l,16)}${esc(l.t)}${isCalLink(l.u)?'<small style="color:var(--sub)">（右上のカレンダーのボタン）</small>':''}</div>`).join('')}</div>`:`<div class="lk-empty">「直す」から、よく使うリンクを足せます。足したリンクは、右上にアイコンで出ます。</div>`;
+  const tiles=L.filter(l=>safeUrl(l.u)).map(l=>`<a class="lk-t" href="${esc(safeUrl(l.u))}" target="_blank" rel="noopener" title="${esc(l.t)}"><span class="ic">${lkSvg(l,22)}</span><span class="nm">${esc(l.t)}</span></a>`).join('');
+  $('links').innerHTML=`<div class="lk-tiles">${tiles}<button type="button" class="lk-t add" data-lkadd title="リンクを足す"><span class="ic"><svg class="lc" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg></span><span class="nm">足す</span></button></div>${L.length?'':'<div class="lk-empty">「足す」から、よく使うページのリンクを入れられます。スマホとパソコンで同じリンクが出ます。</div>'}`;
 }
 function drawLinkEditor(){
   $('links').innerHTML=`<div class="lke">${lkDraft.map((l,i)=>`<div class="lke-r" data-i="${i}" data-ic="${esc(l.i||'')}"><button class="lki" data-icbtn title="アイコンを選ぶ" aria-label="アイコンを選ぶ">${lkSvg(l,16)}</button><input class="lkt" value="${esc(l.t)}" placeholder="名前" aria-label="名前"><input class="lku" value="${esc(l.u)}" placeholder="https://…" aria-label="URL" inputmode="url"><button data-mv="-1" aria-label="上へ">↑</button><button data-mv="1" aria-label="下へ">↓</button><button data-del aria-label="消す">✕</button></div>${i===lkPal?lkPalette(l,i):''}`).join('')}
@@ -1217,13 +1230,14 @@ function lkPalette(l,i){
   const auto=lkAuto(l.u);
   return `<div class="lk-pal" data-i="${i}"><div class="lk-pal-h">アイコンを選ぶ</div><div class="lk-pal-g">
     <button data-pick="" class="${!l.i?'on':''}" title="自動（URLから選ぶ）"><svg class="lc" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${LK_IC[auto]}</svg><span>自動</span></button>
-    ${Object.keys(LK_IC).map(k=>`<button data-pick="${k}" class="${l.i===k?'on':''}" title="${k}" aria-label="${k}"><svg class="lc" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${LK_IC[k]}</svg></button>`).join('')}
+    ${Object.keys(LK_IC).filter(k=>k!=='calendar').map(k=>`<button data-pick="${k}" class="${l.i===k?'on':''}" title="${k}" aria-label="${k}"><svg class="lc" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${LK_IC[k]}</svg></button>`).join('')}
   </div></div>`;
 }
 function readLinkEditor(){ lkDraft=[...document.querySelectorAll('.lke-r')].map(r=>{ const o={t:r.querySelector('.lkt').value.trim(),u:r.querySelector('.lku').value.trim()}; if(r.dataset.ic) o.i=r.dataset.ic; return o; }); }
-$('lkEdit').onclick=()=>{ if(lkEditing) return; lkEditing=true; lkPal=-1; lkDraft=(prefs().links||[]).map(l=>({...l})); drawLinkEditor(); };
+function lkStart(add){ if(lkEditing) return; lkEditing=true; lkPal=-1; lkDraft=(prefs().links||[]).map(l=>({...l})); if(add) lkDraft.push({t:'',u:''}); drawLinkEditor(); if(add){ const all=document.querySelectorAll('.lke-r .lkt'); all[all.length-1].focus(); } }
+$('lkEdit').onclick=()=>lkStart(false);
 $('links').addEventListener('click',async e=>{
-  if(!lkEditing) return;
+  if(!lkEditing){ if(e.target.closest('[data-lkadd]')) lkStart(true); return; }
   const b=e.target.closest('button'); if(!b) return;
   readLinkEditor();
   const r=b.closest('.lke-r,.lk-pal'), i=r?+r.dataset.i:-1;
