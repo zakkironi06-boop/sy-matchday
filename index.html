@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="icon" type="image/png" href="favicon.png?v=2">
 <title>SY Matchday</title>
-<!-- SY Matchday ver3.1（スマホの下のバーをなくす・次のChelsea戦からFotMobへ・リンクのアイコンを選べる・リンクを右上のアイコンに・試合からFotMobへ・Apple Musicを今日の一冊の下に・時計に秒・日付をマッチデー・プログラム風に・Notta・リンク集・Apple Music・GOALを青に・上の切り替えをなくす・今日の一冊の表紙・今日の一冊・大事さの色分け・何時間目の札・フォントを端末の画面用に（Windows＝Segoe UI＋Yu Gothic UI）・スマホにも更新ボタン・アイコンはChelseaのエンブレム・追加は受信トレイに固定・時刻は日付の横・追加は受信トレイ・いつもすべて表示・BIZ UDPゴシック・Lucideのアイコン・デザイン Stamford Blue・タスクを差しこむタイムライン・チップ式の編集・試合の読みこみを速く・ライオンのロゴの切り取りを直す・プレミアリーグを画面からESPNへ直接読む・English Premier League とライオンのロゴ） -->
+<!-- SY Matchday ver3.5（Progress のカードをなくす・Apple Music をやめて YouTube の埋めこみ（3つまで）に・右の列を Countdown → Today's Book → Progress の順に・今日の一冊を英語表記に・短縮日課・授業時間の変更をその日だけ・スマホの下のバーをなくす・次のChelsea戦からFotMobへ・リンクのアイコンを選べる・リンクを右上のアイコンに・試合からFotMobへ・Apple Musicを今日の一冊の下に・時計に秒・日付をマッチデー・プログラム風に・Notta・リンク集・Apple Music・GOALを青に・上の切り替えをなくす・今日の一冊の表紙・今日の一冊・大事さの色分け・何時間目の札・フォントを端末の画面用に（Windows＝Segoe UI＋Yu Gothic UI）・スマホにも更新ボタン・アイコンはChelseaのエンブレム・追加は受信トレイに固定・時刻は日付の横・追加は受信トレイ・いつもすべて表示・BIZ UDPゴシック・Lucideのアイコン・デザイン Stamford Blue・タスクを差しこむタイムライン・チップ式の編集・試合の読みこみを速く・ライオンのロゴの切り取りを直す・プレミアリーグを画面からESPNへ直接読む・English Premier League とライオンのロゴ） -->
 <style>
 :root{
   --page:#f4f4f5; --card:#fff; --line:#ececee; --soft:#f6f6f7; --hover:#fafafa;
@@ -474,6 +474,9 @@ body.has-photo .sb-line{display:none}
 .allday button{background:#f1f2f4;font-size:12px}
 .allday i{display:none}
 .allday .addt{background:#fff;border:1px dashed #cfd2d8;color:var(--sub)}
+.allday .sched{background:#fff4d6;color:#8a5a00;font-weight:600}
+.it .pd.chg{background:#fff4d6;color:#8a5a00}
+.it .pd.cut{text-decoration:line-through;opacity:.7}
 .sb-tl{padding:4px 24px 18px}
 .it{display:grid;grid-template-columns:54px 22px minmax(0,1fr) auto;gap:0 12px;align-items:start;padding:11px 0}
 .it .t{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;padding-top:1px}
@@ -641,6 +644,11 @@ svg text{font-family:var(--font)}
 .mu{padding:0 14px 14px}
 .mu iframe{width:100%;border:0;border-radius:12px;overflow:hidden;background:transparent;display:block}
 .mu small{display:block;font-size:11px;color:var(--sub);margin-top:6px;padding:0 6px}
+/* ver3.4：YouTube */
+.yt{padding:0 14px 14px;display:grid;gap:10px}
+.yt .fr{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt a{font-size:11px;color:var(--sub);padding:0 4px}
 @media (max-width:700px){ .lke-r{grid-template-columns:1fr 1fr auto auto auto} }
 /* ver2.9：リンクは右上のアイコン（Googleカレンダーの横）。直すのは設定から */
 .hlinks{display:contents}
@@ -785,20 +793,16 @@ a.sb-fix:hover{box-shadow:0 2px 8px rgba(3,70,148,.18);color:var(--ink)}
     </div>
 
     <div class="colR">
-      <section class="card" data-v="today lesson" id="progCard">
-        <div class="sb-h"><h3>Progress</h3><span class="r" id="progSub">国語・クラス別の進度</span></div>
-        <div class="pg" id="progress"></div>
-      </section>
       <section class="card" data-v="today plan task">
         <div class="sb-h"><h3>Countdown</h3></div>
         <div class="sb-cd" id="countdowns"></div>
       </section>
       <section class="card" data-v="today plan task" id="bookCard" style="display:none">
-        <div class="sb-h"><h3>今日の一冊</h3><span class="r">SY Book Notes</span></div>
+        <div class="sb-h"><h3>Today's Book</h3><span class="r">SY Book Notes</span></div>
         <div id="book"></div>
       </section>
       <section class="card" data-v="today plan task">
-        <div class="sb-h"><h3>Apple Music</h3><button class="pill g sm" id="muEdit">変える</button></div>
+        <div class="sb-h"><h3>YouTube</h3><button class="pill g sm" id="muEdit">変える</button></div>
         <div id="music"></div>
       </section>
       <section class="card" data-v="today plan">
@@ -814,7 +818,7 @@ a.sb-fix:hover{box-shadow:0 2px 8px rgba(3,70,148,.18);color:var(--ink)}
     </div>
   </div>
 
-  <footer>SY Matchday ver3.2 ・ <span id="status"></span></footer>
+  <footer>SY Matchday ver3.5 ・ <span id="status"></span></footer>
 </div>
 
 <nav class="tabbar" id="tabbar"><!-- アイコン：Lucide v1.88.0（ISC） -->
@@ -914,6 +918,16 @@ const SLOTS=[
   {key:'5',label:'5限',start:'13:55',end:'14:45'},{key:'6',label:'6限',start:'14:55',end:'15:45'}
 ];
 const AFTER={key:'pm',label:'放課後',start:'15:45',end:'18:30'};
+// ---------- 日課（ver3.2：短縮日課など、その日だけの時刻） ----------
+function daySched(date){ const S=DATA&&DATA.schedule; return (S&&S.days&&S.days[date])||null; }
+function schedPresets(){ const S=DATA&&DATA.schedule; return (S&&S.presets&&S.presets.length)?S.presets:[{name:'通常',p:Object.fromEntries(SLOTS.map(s=>[s.key,[s.start,s.end]]))}]; }
+// その日の時限（日課で「なし」にした時間目は cut:true。時刻はふだんのまま）
+function slotsFor(date){
+  const d=daySched(date);
+  return SLOTS.map(s=>{ if(!d) return s; const v=d.p&&d.p[s.key];
+    return v?Object.assign({},s,{start:v[0],end:v[1],chg:v[0]!==s.start||v[1]!==s.end}):Object.assign({},s,{cut:true}); });
+}
+function slotOf(date,period){ return slotsFor(date).find(x=>x.key===String(period)); }
 // Notion の選択肢（クラス・教科名）
 const CLASSES=['3-1','3-2','3-3','3年1組','3組・4組','7組','2-1','2-2','2-3','1-1','1-2','1-3','1-1T','1-2T','1-3T'];
 const SUBJECTS=['国語','学活','総合','道徳','英語','音楽','体育','理科','生活','学年会','生徒指導部会','作業'];
@@ -1096,9 +1110,14 @@ function dayItems(dateStr, now){
   const isToday=dateStr===ymd(now), nm=now.getHours()*60+now.getMinutes();
   const lessons={}; D.lessons.filter(l=>l.date===dateStr&&l.period).forEach(l=>{if(!lessons[l.period])lessons[l.period]=l});
   const evs=D.events.filter(e=>e.date===dateStr&&(filter==='all'||e.work));
-  const items=SLOTS.map(s=>lessons[s.key]?{kind:'lesson',...s,l:lessons[s.key]}:{kind:'free',...s,tasks:[]});
-  items.push({kind:'break',...LUNCH,tasks:[]});
-  items.push({kind:'after',...AFTER,tasks:[]});
+  const sl=slotsFor(dateStr), on=sl.filter(s=>!s.cut);
+  // 日課で「なし」にした時間目は、授業が残っているときだけ出す（動かすか消すかを選べるように）
+  const items=sl.filter(s=>!s.cut||lessons[s.key]).map(s=>lessons[s.key]?{kind:'lesson',...s,l:lessons[s.key]}:{kind:'free',...s,tasks:[]});
+  const p4=on.filter(s=>+s.key<=4).pop(), p5=on.find(s=>+s.key>=5), last=on[on.length-1];
+  if(p4&&p5) items.push({kind:'break',...LUNCH,start:p4.end,end:p5.start,tasks:[]});
+  else if(p4&&!p5) items.push({kind:'break',...LUNCH,start:p4.end,end:addMin(p4.end,60),tasks:[]});
+  const aStart=last?(!p5&&p4?addMin(p4.end,60):last.end):AFTER.start;
+  items.push({kind:'after',...AFTER,start:aStart,end:toMin(aStart)<toMin(AFTER.end)?AFTER.end:addMin(aStart,60),tasks:[]});
   evs.filter(e=>!e.allDay).forEach(e=>items.push({kind:'ev',start:e.start,end:e.end,e}));
   // 時刻つきのタスクは、その時刻に置く
   const ts=tasksFor(now).filter(t=>!t.done);
@@ -1222,27 +1241,43 @@ $('links').addEventListener('click',async e=>{
     if(await savePrefs({links:L},'リンク集を保存しました')){ lkEditing=false; renderLinks(); }
   }
 });
-// Apple Music：music.apple.com のリンク → 埋めこみ用のリンク
-function musicEmbed(u){ const m=String(u||'').match(/^https:\/\/(?:embed\.)?music\.apple\.com\/(.+)$/); return m?'https://embed.music.apple.com/'+m[1]:''; }
+// YouTube（ver3.4）：動画・ショート・ライブ・プレイリストのリンク → 埋めこみ用のリンク（3つまで）
+function ytEmbed(u){
+  u=String(u||'').trim(); if(!/^https:\/\/([a-z0-9-]+\.)?(youtube\.com|youtu\.be|youtube-nocookie\.com)\//i.test(u)) return '';
+  let url; try{ url=new URL(u); }catch(e){ return ''; }
+  const ok=x=>/^[A-Za-z0-9_-]{6,64}$/.test(x||'')?x:'';
+  const list=ok(url.searchParams.get('list'));
+  let id='';
+  if(/youtu\.be$/i.test(url.hostname)) id=url.pathname.slice(1).split('/')[0];
+  else if(url.pathname==='/watch') id=url.searchParams.get('v')||'';
+  else { const m=url.pathname.match(/^\/(?:shorts|live|embed|v)\/([^/?#]+)/); if(m) id=m[1]; }
+  id=ok(id)&&id!=='videoseries'?id:'';
+  const base='https://www.youtube-nocookie.com/embed/';
+  if(id) return base+id+'?rel=0'+(list?'&list='+list:'');
+  if(list) return base+'videoseries?list='+list+'&rel=0';
+  return '';
+}
+function videos(){ const P=prefs(); return Array.isArray(P.videos)?P.videos.slice(0,3):[]; }
 function renderMusic(){
   if(muEditing) return;
-  const u=prefs().music||'', em=musicEmbed(u);
-  if(muKey===em) return; muKey=em;
-  if(!em){ $('music').innerHTML=`<div class="lk-empty">「変える」から、Apple Music のプレイリストやアルバムのリンクを貼ると、ここで聞けます。</div>`; return; }
-  const h=/[?&]i=\d/.test(u)?175:450;
-  $('music').innerHTML=`<div class="mu"><iframe src="${esc(em)}" height="${h}" allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" loading="lazy" title="Apple Music"></iframe><small>Apple Music にサインインしていないと、30秒の試聴になります。</small></div>`;
+  const list=videos().map(v=>({u:v,em:ytEmbed(v)})).filter(x=>x.em), key=list.map(x=>x.em).join('|');
+  if(muKey===key) return; muKey=key;
+  if(!list.length){ $('music').innerHTML=`<div class="lk-empty">「変える」から YouTube のリンクを3つまで貼ると、ここで見られます（動画・ショート・ライブ・プレイリスト）。</div>`; return; }
+  $('music').innerHTML=`<div class="yt">${list.map((x,i)=>`<div><div class="fr"><iframe src="${esc(x.em)}" title="YouTube ${i+1}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><a href="${esc(x.u)}" target="_blank" rel="noopener">YouTube で開く ↗</a></div>`).join('')}</div>`;
 }
 $('muEdit').onclick=()=>{
   if(muEditing) return; muEditing=true;
-  $('music').innerHTML=`<div class="lke"><input id="muUrl" value="${esc(prefs().music||'')}" placeholder="https://music.apple.com/jp/playlist/…" aria-label="Apple Music のリンク" inputmode="url">
-    <div class="lk-empty" style="padding:6px 0 0">Apple Music で「共有」→「リンクをコピー」したものを貼ってください。空にすると消えます。</div>
+  const cur=videos();
+  $('music').innerHTML=`<div class="lke">${[0,1,2].map(i=>`<input class="ytUrl" value="${esc(cur[i]||'')}" placeholder="${i+1}つ目：https://www.youtube.com/watch?v=…" aria-label="YouTube のリンク ${i+1}" inputmode="url">`).join('')}
+    <div class="lk-empty" style="padding:6px 0 0">YouTube の「共有」→「コピー」したリンクを貼ってください。空にしたところは消えます。</div>
     <div class="lke-b"><span style="flex:1"></span><button class="pill g sm" id="muCancel">やめる</button><button class="pill sm k" id="muSave">保存</button></div></div>`;
-  $('muUrl').focus();
+  document.querySelector('.ytUrl').focus();
   $('muCancel').onclick=()=>{ muEditing=false; muKey=null; renderMusic(); };
   $('muSave').onclick=async()=>{
-    const v=$('muUrl').value.trim();
-    if(v&&!musicEmbed(v)){ toast('Apple Music のリンク（https://music.apple.com/…）を貼ってください','エラー'); return; }
-    if(await savePrefs({music:v},'Apple Music を保存しました')){ muEditing=false; muKey=null; renderMusic(); }
+    const v=[...document.querySelectorAll('.ytUrl')].map(x=>x.value.trim()).filter(Boolean);
+    const bad=v.findIndex(x=>!ytEmbed(x));
+    if(bad>=0){ toast(`${bad+1}つ目が YouTube のリンクではありません（https://www.youtube.com/… か https://youtu.be/…）`,'エラー'); return; }
+    if(await savePrefs({videos:v},'YouTube を保存しました')){ muEditing=false; muKey=null; renderMusic(); }
   };
 };
 // 今日の一冊（ver2.3）：SY Book Notes から、1日1つのハイライト
@@ -1251,7 +1286,7 @@ function renderBook(){
   const card=$('bookCard'), b=DATA&&DATA.book;
   if(!b){ card.style.display='none'; return; }
   card.style.display='';
-  if(b.error||!b.body){ $('book').innerHTML=`<div class="bk-err">今日の一冊を読めませんでした：${esc(b.error||'ハイライトがありません')}</div>`; bookKey=''; return; }
+  if(b.error||!b.body){ $('book').innerHTML=`<div class="bk-err">Today's Book を読めませんでした：${esc(b.error||'ハイライトがありません')}</div>`; bookKey=''; return; }
   const coverSrc=/^data:image\/[a-z+]+;base64,/.test(b.coverData||'')?b.coverData:safeUrl(b.cover);
   const k=b.day+b.id+(coverSrc?coverSrc.length:0); if(k===bookKey) return; bookKey=k;
   $('book').innerHTML=`<div class="bk">
@@ -1283,7 +1318,7 @@ function renderNow(now,nm,today){
   let it=live||items.find(i=>i.state==='up'&&i.kind==='lesson'), laterDate=null;
   if(!it){
     const fut=((DATA&&DATA.lessons)||[]).filter(l=>l.date>today&&l.period).sort((a,b)=>(a.date+a.period).localeCompare(b.date+b.period))[0];
-    if(fut){ const s=SLOTS.find(x=>x.key===fut.period); it={kind:'lesson',...s,l:fut,state:'up'}; laterDate=fut.date; }
+    if(fut){ const s=slotOf(fut.date,fut.period)||SLOTS.find(x=>x.key===fut.period); it={kind:'lesson',...s,l:fut,state:'up'}; laterDate=fut.date; }
   }
   const isLive=!!(it&&it.state==='live');
   let h='';
@@ -1338,6 +1373,9 @@ function renderTimeline(now){
   const {items,allDay,isToday}=dayItems(date,now);
   const firstFree=(items.find(i=>i.kind==='free'&&i.state!=='ft')||{}).key||'1';
   $('allday').innerHTML=allDay.map(e=>`<button ${e.editable?`data-edit-event="${esc(e.id)}"`:''}>終日 · ${esc(e.title)}</button>`).join('')+`<button data-new-task="${date}" class="addt">＋ タスク</button><button data-new-lesson="${date}|${firstFree}" class="addt">＋ 授業</button>`;
+  const ds=daySched(date);
+  $('allday').insertAdjacentHTML('afterbegin', ds?`<button data-day-sched="${date}" class="sched" title="この日だけの日課。押すと変える・もどす">🕘 ${esc(ds.name)}</button>`:'');
+  $('allday').insertAdjacentHTML('beforeend', ds?'':`<button data-day-sched="${date}" class="addt" title="短縮日課・授業時間の変更（この日だけ）">🕘 日課</button>`);
   const nm=now.getHours()*60+now.getMinutes();
   const shown=items.filter(i=>!i.tasks||i.tasks.length);   // 空きコマ・昼休み・放課後は、タスクがあるときだけ
   const past=isToday?shown.filter(i=>i.state==='ft'):[];
@@ -1347,7 +1385,7 @@ function renderTimeline(now){
     if(it.state==='ft'&&isToday&&!showPast) return;
     if(!lineDone && toMin(it.start)>nm){ html+=`<div class="nowline"><span>${now.getHours()}:${pad(now.getMinutes())}</span><em></em></div>`; lineDone=true; }
     const lv=it.state==='live'?`<span class="lv">${nm-toMin(it.start)+1}'</span>`:'';
-    const pd=(it.kind==='lesson'||it.kind==='free')&&it.label?`<span class="pd">${it.label}</span>`:'';
+    const pd=(it.kind==='lesson'||it.kind==='free')&&it.label?`<span class="pd${it.chg||it.cut?' chg':''}${it.cut?' cut':''}" ${it.cut?'title="この日の日課では、この時間目はありません"':''}>${it.label}</span>`:'';
     let bd='', ac='', cls=it.kind, t=`${pd}${it.start}<small>${it.end}</small>`;
     if(it.kind==='lesson'){
       const l=it.l, un=unitNames(l);
@@ -1388,7 +1426,7 @@ function progParse(l){
   return unit&&n>0&&n<100?{unit,n}:null;
 }
 function progEnd(l){ // 授業が終わる時刻（分）。わからないときは 15:45
-  const s=SLOTS.find(x=>x.key===String(l.period)); if(s) return toMin(s.end);
+  const s=slotOf(l.date,l.period); if(s&&!s.cut) return toMin(s.end);
   return l.time?toMin(l.time)+50:toMin('15:45');
 }
 function progData(now){
@@ -1447,7 +1485,7 @@ function renderProgress(now){
     return `<div class="pg-u"><div class="pg-h"><b>${esc(u.unit)}</b><span class="${late.length?'late':''}">${msg}</span></div><div class="pg-cs">${chips}</div>${det}</div>`;
   }).join('');
 }
-$('progress').addEventListener('click',e=>{
+$('progress')&&$('progress').addEventListener('click',e=>{
   const b=e.target.closest('[data-pg]'); if(!b) return;
   PG_OPEN=PG_OPEN===b.dataset.pg?'':b.dataset.pg; renderProgress(nowDate());
 });
@@ -1664,7 +1702,7 @@ $('edDel').onclick=async()=>{
   if(!ED||!ED.onDelete) return;
   if(!confirm(ED.delMsg||'消してもよいですか？')) return;
   $('edDel').disabled=true;
-  try{ await ED.onDelete(); closeEditor(); toast('消しました','削除'); render(); }
+  try{ await ED.onDelete(); const m=ED.delDone||'消しました'; closeEditor(); toast(m,'削除'); render(); }
   catch(e){ $('edErr').textContent='消せませんでした：'+e.message; } finally{ $('edDel').disabled=false; }
 };
 
@@ -1742,7 +1780,7 @@ function checkLesson(v){
 }
 function editLesson(id,focus){
   const l=findLesson(id); if(!l) return;
-  const s=SLOTS.find(x=>x.key===l.period);
+  const s=slotOf(l.date,l.period);
   openEditor(Object.assign({
     title:`${s?s.label:''} ${l.cls} ${l.subject}`, sub:`${mdS(l.date)} ・ Notionの授業ログに保存`, focus,
     fields:lessonFields(l,false), check:checkLesson,
@@ -1769,6 +1807,58 @@ function newLesson(date,period){
       DATA.lessons.push(j.lesson||Object.assign({id:'n'+Date.now(),url:''},p)); saveCache();
     }
   },lessonEditorHooks()));
+}
+// ---------- 日課を変える（ver3.2：その日だけ。くり返しはしない） ----------
+function editDaySchedule(date){
+  if(MODE==='demo'){ toast('仮のデータでは日課を変えられません','エラー'); return; }
+  const cur=daySched(date), P=schedPresets(), base=cur?cur.p:P[0].p;
+  const preset=cur?((P.find(x=>JSON.stringify(x.p)===JSON.stringify(cur.p))||{}).name||''):P[0].name;
+  const nLessons=((DATA&&DATA.lessons)||[]).filter(l=>l.date===date&&l.period).length;
+  const rows=SLOTS.map(s=>{ const v=base[s.key]; return {type:'row',items:[
+    {key:'s'+s.key,label:`${s.label} はじまり`,type:'time',value:v?v[0]:''},
+    {key:'e'+s.key,label:'おわり',type:'time',value:v?v[1]:''}]}; });
+  openEditor({
+    title:`日課を変える（${mdS(date)}）`, sub:'この日だけの変更です。くり返しはしません', saveLabel:'この日に使う',
+    fields:[
+      {key:'preset',label:'ひな形',type:'chips',options:P.map(x=>[x.name,x.name]),value:preset},
+      {key:'name',label:'名前（カレンダーの終日予定にも使う）',value:cur?cur.name:P[0].name,ph:'例：短縮日課（40分）'},
+      ...rows,
+      {type:'info',label:'時刻を2つとも空にした時間目は「なし」になります（その時間の授業は消さずに残すので、あとで動かすか消すかを選んでください）。'},
+      {key:'mark',label:`「${esc(((DATA.schedule||{}).markCal)||'校務関係')}」に終日予定を入れる`,type:'chips',options:[['true','入れる'],['false','入れない']],value:'true'},
+      {type:'info',label:`保存すると、この日の授業 ${nLessons}件の時刻を Notion と「授業｜Notion」カレンダーで直します。`}
+    ],
+    check:v=>{
+      if(!String(v.name||'').trim()) return '名前を入れてください。';
+      let any=false;
+      for(const s of SLOTS){ const a=v['s'+s.key], b=v['e'+s.key];
+        if(!a&&!b) continue; if(!a||!b) return `${s.label}は、はじまりと終わりを両方入れてください（なしなら両方空に）。`;
+        if(b<=a) return `${s.label}の終わりは、はじまりより後にしてください。`; any=true; }
+      return any?'':'授業のある時間目が1つもありません。';
+    },
+    onChip:(key,val)=>{
+      if(key!=='preset') return; const x=P.find(p=>p.name===val); if(!x) return;
+      SLOTS.forEach(s=>{ const v=x.p[s.key]; $('f_s'+s.key).value=v?v[0]:''; $('f_e'+s.key).value=v?v[1]:''; });
+      $('f_name').value=x.name;
+    },
+    onSave:async v=>{
+      const periods={}; SLOTS.forEach(s=>{ periods[s.key]=v['s'+s.key]?[v['s'+s.key],v['e'+s.key]]:null; });
+      const j=await api('daySchedule',{date,name:String(v.name).trim(),periods,mark:v.mark==='true'});
+      afterDaySchedule(date,j);
+    },
+    onDelete:cur?async()=>{ const j=await api('dayScheduleReset',{date}); afterDaySchedule(date,j); }:null,
+    delLabel:'通常にもどす', delMsg:`${mdS(date)} の日課を通常にもどします（授業の時刻も通常にもどします）。よいですか？`
+  });
+}
+function afterDaySchedule(date,j){
+  DATA.schedule=DATA.schedule||{presets:schedPresets(),days:{}}; DATA.schedule.days=DATA.schedule.days||{};
+  if(j.schedule) DATA.schedule.days[date]=j.schedule; else delete DATA.schedule.days[date];
+  (j.lessons||[]).forEach(nl=>{ const l=findLesson(nl.id); if(l) Object.assign(l,nl); });
+  saveCache();
+  let msg=j.schedule?`${mdS(date)}は「${j.schedule.name}」。授業${j.changed}件の時刻を直しました`:`${mdS(date)}を通常の日課にもどしました`;
+  if(j.calNote) msg+=`（${j.calNote}）`;
+  if(ED){ ED.done=msg; ED.delDone=msg; }
+  if(j.skipped&&j.skipped.length) setTimeout(()=>alert(`この日課では時間がない授業があります（消さずに残しています）：\n\n`+j.skipped.map(x=>`・${x.period}限 ${x.cls} ${x.subject} ${x.name||''}`).join('\n')+`\n\nタイムラインの授業を押して、別のコマへ動かすか消してください。`),300);
+  if(MODE==='live') setTimeout(load,1500);
 }
 // ---------- 予定（Googleカレンダー）を足す・直す・消す ----------
 function findEvent(id){ return ((DATA&&DATA.events)||[]).find(e=>e.id===id); }
@@ -1909,6 +1999,7 @@ document.addEventListener('click',e=>{
   const c=e.target.closest('[data-task]');
   if(c){ const t=TASKS.find(x=>String(x.id)===String(c.dataset.task)); if(t) toggleTask(t); return; }
   const nt=e.target.closest('[data-new-task]'); if(nt) return newTask(nt.dataset.newTask);
+  const dsb=e.target.closest('[data-day-sched]'); if(dsb) return editDaySchedule(dsb.dataset.daySched);
   if(e.target.id==='qMore'){ const v=$('qTitle').value.trim(); newTask(ymd(nowDate())); if(v) setTimeout(()=>{ $('f_title').value=v; $('qTitle').value=''; },30); return; }
   const el=e.target.closest('[data-edit-lesson],[data-new-lesson],[data-edit-event],[data-edit-task]');
   if(el){
